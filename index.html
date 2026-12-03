@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Español para hablar · de frases sueltas a conversaciones</title>
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --paper:#f4efe4; --card:#fbf8f1; --ink:#1b1815; --muted:#6f6457;
+  --line:#ded3bf; --line2:#c6b9a0;
+  --acc:#ac3a22; --acc-ink:#8d2e1a; --acc-bg:#f1ded5;
+  --good:#2f6b3f; --good-bg:#e4eedd; --bad:#a12b2b; --bad-bg:#f7e1de;
+  --gold:#8f6710; --gold-bg:#f4e9cd;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --sans:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,sans-serif;
+  --mono:'Cascadia Mono',Consolas,'Courier New',monospace;
+  --r:10px; --acc-fg:#ffffff;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#151210; --card:#1d1915; --ink:#f2ebdf; --muted:#a1948a;
+    --line:#332b23; --line2:#4a3f33;
+    --acc:#e6785a; --acc-ink:#f39c80; --acc-bg:#3a231c;
+    --good:#8cc79a; --good-bg:#222f1f; --bad:#ec9a8e; --bad-bg:#33201e;
+    --gold:#d2a94a; --gold-bg:#2e2617; --acc-fg:#191310;
+  }
+}
+html[data-theme="light"]{
+  --paper:#f4efe4; --card:#fbf8f1; --ink:#1b1815; --muted:#6f6457;
+  --line:#ded3bf; --line2:#c6b9a0; --acc:#ac3a22; --acc-ink:#8d2e1a; --acc-bg:#f1ded5;
+  --good:#2f6b3f; --good-bg:#e4eedd; --bad:#a12b2b; --bad-bg:#f7e1de;
+  --gold:#8f6710; --gold-bg:#f4e9cd;
+}
+html[data-theme="dark"]{
+  --paper:#151210; --card:#1d1915; --ink:#f2ebdf; --muted:#a1948a;
+  --line:#332b23; --line2:#4a3f33; --acc:#e6785a; --acc-ink:#f39c80; --acc-bg:#3a231c;
+  --good:#8cc79a; --good-bg:#222f1f; --bad:#ec9a8e; --bad-bg:#33201e;
+  --gold:#d2a94a; --gold-bg:#2e2617; --acc-fg:#191310;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--acc-bg); color:var(--acc-ink)}
+
+/* ---------- top bar ---------- */
+.top{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:18px;
+  padding:12px 22px; background:var(--paper); border-bottom:1px solid var(--line);
+}
+.brand{display:flex; align-items:baseline; gap:10px; min-width:0}
+.brand b{font-family:var(--serif); font-size:20px; font-weight:600; letter-spacing:-.01em; white-space:nowrap}
+.brand span{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.14em; white-space:nowrap}
+.top .grow{flex:1}
+.meter{display:flex; align-items:center; gap:10px; font-size:12.5px; color:var(--muted); white-space:nowrap}
+.meter .bar{width:92px; height:5px; border-radius:99px; background:var(--line); overflow:hidden}
+.meter .bar i{display:block; height:100%; width:0%; background:var(--acc); transition:width .45s ease}
+.iconbtn{
+  width:34px; height:34px; display:grid; place-items:center; border-radius:8px;
+  border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer;
+  font-family:var(--sans); font-size:13px;
+}
+.iconbtn:hover{border-color:var(--line2); background:var(--card)}
+
+/* ---------- shell ---------- */
+.shell{display:grid; grid-template-columns:246px minmax(0,1fr); gap:0; max-width:1240px; margin:0 auto}
+.rail{
+  position:sticky; top:59px; align-self:start; padding:26px 18px 60px 22px;
+  max-height:calc(100vh - 59px); overflow:auto;
+}
+.rail h4{
+  margin:18px 0 8px; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--muted); font-weight:600;
+}
+.rail h4:first-child{margin-top:0}
+.rail a{
+  display:flex; gap:9px; align-items:baseline; text-decoration:none; color:var(--muted);
+  padding:6px 9px; border-radius:7px; font-size:14px; line-height:1.35;
+}
+.rail a i{
+  font-style:normal; font-family:var(--mono); font-size:10.5px; color:var(--line2);
+  min-width:14px; text-align:right;
+}
+.rail a:hover{color:var(--ink); background:var(--card)}
+.rail a.on{color:var(--acc-ink); background:var(--acc-bg); font-weight:600}
+.rail a.on i{color:var(--acc)}
+.rail a.done i{color:var(--good)}
+.rail a.done{color:var(--ink)}
+.rail a.done.on{color:var(--acc-ink)}
+
+main{padding:34px 40px 140px; min-width:0}
+.chapter{display:none; max-width:720px; animation:in .28s ease}
+.chapter.on{display:block}
+@keyframes in{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important} html{scroll-behavior:auto}}
+
+/* ---------- type ---------- */
+.eyebrow{
+  font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--acc);
+  font-weight:700; margin-bottom:10px;
+}
+h1{font-family:var(--serif); font-weight:600; font-size:clamp(30px,4.6vw,44px); line-height:1.1;
+   letter-spacing:-.02em; margin:0 0 14px; text-wrap:balance}
+h2{font-family:var(--serif); font-weight:600; font-size:clamp(25px,3.4vw,33px); line-height:1.15;
+   letter-spacing:-.015em; margin:0 0 12px; text-wrap:balance}
+h3{font-family:var(--serif); font-weight:600; font-size:20px; margin:34px 0 8px; letter-spacing:-.01em}
+h4.s{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:28px 0 8px; font-weight:700}
+.lede{font-size:18px; color:var(--muted); line-height:1.6; margin:0 0 26px; max-width:60ch; text-wrap:pretty}
+p{margin:0 0 14px; max-width:66ch; text-wrap:pretty}
+a{color:var(--acc-ink)}
+ul,ol{margin:0 0 16px; padding-left:1.15em; max-width:64ch}
+li{margin:0 0 7px}
+li::marker{color:var(--line2)}
+strong{font-weight:650}
+em{font-style:italic}
+.es{font-family:var(--serif); color:var(--acc-ink); font-weight:600}
+.hl{background:var(--acc-bg); color:var(--acc-ink); padding:0 .28em; border-radius:3px; font-weight:600}
+.gap{display:inline-block; min-width:66px; height:1.05em; vertical-align:-3px;
+     border-bottom:2px solid var(--acc); margin:0 2px}
+code{font-family:var(--mono); font-size:.88em; background:var(--card); border:1px solid var(--line);
+     padding:1px 5px; border-radius:4px}
+.small{font-size:14px; color:var(--muted)}
+hr{border:0; border-top:1px solid var(--line); margin:34px 0}
+
+/* ---------- blocks ---------- */
+.note{
+  border:1px solid var(--line); border-radius:var(--r); background:var(--card);
+  padding:14px 16px 14px; margin:18px 0 22px;
+}
+.note .tag{
+  display:block; font-size:10px; letter-spacing:.15em; text-transform:uppercase;
+  font-weight:700; color:var(--muted); margin-bottom:5px;
+}
+.note p:last-child{margin-bottom:0}
+.note p{font-size:15.5px}
+.note.ojo{background:var(--bad-bg); border-color:transparent}
+.note.ojo .tag{color:var(--bad)}
+.note.espana{background:var(--gold-bg); border-color:transparent}
+.note.espana .tag{color:var(--gold)}
+.note.truco{background:var(--good-bg); border-color:transparent}
+.note.truco .tag{color:var(--good)}
+.note.ro{background:var(--acc-bg); border-color:transparent}
+.note.ro .tag{color:var(--acc-ink)}
+
+.rules{list-style:none; padding:0; counter-reset:r}
+.rules>li{
+  counter-increment:r; position:relative; padding-left:38px; margin-bottom:18px; max-width:64ch;
+}
+.rules>li::before{
+  content:counter(r); position:absolute; left:0; top:2px; width:24px; height:24px;
+  display:grid; place-items:center; border-radius:50%; border:1px solid var(--line2);
+  font-family:var(--mono); font-size:11.5px; color:var(--muted);
+}
+
+/* ---------- tables ---------- */
+table{width:100%; border-collapse:collapse; margin:6px 0 20px; font-size:15px}
+th,td{text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); font-weight:700;
+   border-bottom:1px solid var(--line2)}
+td:first-child,th:first-child{padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+table .es{white-space:nowrap}
+table.tight td{padding:6px 10px}
+tbody tr:last-child td{border-bottom:none}
+.tbl-wrap{overflow-x:auto; margin-bottom:8px}
+.tbl-wrap table{min-width:420px}
+caption{caption-side:bottom; text-align:left; font-size:13px; color:var(--muted); padding-top:8px; line-height:1.45}
+
+/* ---------- phrase rows ---------- */
+.phr{border-top:1px solid var(--line); margin:14px 0 22px}
+.phr .row{display:grid; grid-template-columns:1fr auto; gap:3px 12px; padding:9px 0;
+          border-bottom:1px solid var(--line); align-items:start}
+.phr .row .en{grid-column:1; color:var(--muted); font-size:14.5px; line-height:1.4}
+.phr .row .es{grid-column:1; font-size:17px; line-height:1.35; cursor:pointer}
+.phr .row .es:hover{text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px}
+.spk{
+  grid-column:2; grid-row:1/3; align-self:center; width:30px; height:30px; border-radius:50%;
+  border:1px solid var(--line); background:transparent; color:var(--muted); cursor:pointer;
+  font-size:9px; line-height:1; display:grid; place-items:center; padding-left:2px;
+}
+.spk:hover{color:var(--acc); border-color:var(--acc); background:var(--acc-bg)}
+.spk:active{transform:scale(.94)}
+
+/* ---------- chips ---------- */
+.chips{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:1px;
+       background:var(--line); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; margin:10px 0 22px}
+.chips div{background:var(--card); padding:9px 12px}
+.chips .es{display:block; font-size:16px; line-height:1.3}
+.chips .en{display:block; font-size:12.5px; color:var(--muted); line-height:1.3}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:8px; font-family:var(--sans); font-size:14.5px;
+  font-weight:600; padding:10px 18px; border-radius:8px; border:1px solid var(--acc);
+  background:var(--acc); color:var(--acc-fg); cursor:pointer; min-height:44px;
+}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent; color:var(--acc-ink); border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--acc); background:var(--acc-bg)}
+.btn:disabled{background:transparent; border-color:var(--line); color:var(--muted); cursor:default}
+.btn:disabled:hover{filter:none}
+.btnrow{display:flex; gap:10px; flex-wrap:wrap; margin:24px 0 0; align-items:center}
+:focus-visible{outline:2px solid var(--acc); outline-offset:2px; border-radius:4px}
+
+/* ---------- games ---------- */
+.gcard{border:1px solid var(--line); border-radius:14px; background:var(--card); padding:22px 24px 20px; margin:18px 0}
+.gtop{display:flex; align-items:center; gap:12px; margin-bottom:16px; font-size:12px; color:var(--muted);
+      letter-spacing:.06em; text-transform:uppercase; font-weight:600}
+.gtop .bar{flex:1; height:4px; border-radius:99px; background:var(--line); overflow:hidden}
+.gtop .bar i{display:block; height:100%; width:0; background:var(--acc); transition:width .3s ease}
+.prompt{font-family:var(--serif); font-size:22px; line-height:1.35; margin:0 0 6px; letter-spacing:-.01em}
+.prompt small{display:block; font-family:var(--sans); font-size:12.5px; color:var(--muted); margin-top:6px;
+              letter-spacing:.02em; font-weight:400}
+.opts{display:grid; gap:8px; margin:16px 0 0}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{
+  text-align:left; font-family:var(--sans); font-size:16px; padding:12px 15px; border-radius:9px;
+  border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer; min-height:46px;
+  display:flex; align-items:center; gap:11px; transition:border-color .15s, background .15s;
+}
+.opt .k{font-family:var(--mono); font-size:11px; color:var(--line2); border:1px solid var(--line);
+        border-radius:4px; padding:0 4px; line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--acc); background:var(--acc-bg)}
+.opt.ok{border-color:var(--good); background:var(--good-bg); color:var(--good)}
+.opt.no{border-color:var(--bad); background:var(--bad-bg); color:var(--bad)}
+.opt:disabled{cursor:default; opacity:.85}
+.fb{
+  margin-top:16px; font-size:14.5px; line-height:1.5; padding:11px 14px; border-radius:8px;
+  background:var(--paper); border:1px solid var(--line); display:none;
+}
+.fb.show{display:block}
+.fb b{color:var(--acc-ink)}
+.fb.good{background:var(--good-bg); border-color:transparent}
+.fb.bad{background:var(--bad-bg); border-color:transparent}
+
+/* exam */
+.opt.sel{border-color:var(--acc); background:var(--acc-bg); box-shadow:inset 0 0 0 1px var(--acc)}
+.qmeta{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+       font-weight:700; margin:0 0 10px}
+.srow{display:grid; grid-template-columns:132px 1fr 44px; gap:12px; align-items:center;
+      font-size:13.5px; margin-bottom:9px}
+.srow .tr{height:6px; background:var(--line); border-radius:99px; overflow:hidden}
+.srow .tr i{display:block; height:100%; background:var(--acc)}
+.srow .n{text-align:right; font-family:var(--mono); font-size:12px; color:var(--muted)}
+.rev{border-top:1px solid var(--line); padding:12px 0; font-size:14.5px}
+.rev .q{font-family:var(--serif); font-size:16.5px; margin-bottom:5px; line-height:1.35}
+.rev .bad{color:var(--bad)}
+.rev .good{color:var(--good)}
+.rev .why{color:var(--muted); font-size:13.5px; margin-top:5px}
+@media (max-width:520px){ .srow{grid-template-columns:100px 1fr 38px; font-size:12.5px} }
+
+/* sentence builder */
+.slots{
+  display:flex; flex-wrap:wrap; gap:7px; min-height:58px; align-content:flex-start;
+  padding:11px; border:1px dashed var(--line2); border-radius:10px; background:var(--paper); margin:14px 0;
+}
+.slots.empty::before{content:"tap the words below in order"; color:var(--muted); font-size:13.5px; padding:6px}
+.tile{
+  font-family:var(--serif); font-size:16.5px; padding:7px 13px; border-radius:7px;
+  border:1px solid var(--line2); background:var(--card); color:var(--ink); cursor:pointer; min-height:40px;
+  transition:transform .12s, border-color .12s;
+}
+.tile:hover{border-color:var(--acc); color:var(--acc-ink)}
+.tile:active{transform:translateY(1px)}
+.tile.used{opacity:.22; pointer-events:none}
+.bank{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:6px}
+.tile.in-slot{border-color:var(--line); background:var(--acc-bg); color:var(--acc-ink); font-weight:600}
+
+/* conjugation input */
+input[type=text]{
+  font-family:var(--serif); font-size:19px; padding:10px 14px; border-radius:9px;
+  border:1px solid var(--line2); background:var(--paper); color:var(--ink); width:min(280px,100%);
+}
+input[type=text]:focus{outline:none; border-color:var(--acc); background:var(--card)}
+.hint{font-size:13px; color:var(--muted); margin-top:8px}
+
+/* flashcards */
+.fc-stage{perspective:1200px; margin:18px 0 14px}
+.fc{
+  position:relative; width:100%; min-height:186px; cursor:pointer; transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.3,.8,.3,1);
+}
+.fc.flip{transform:rotateY(180deg)}
+.fc .face{
+  position:absolute; inset:0; backface-visibility:hidden; border-radius:12px; border:1px solid var(--line2);
+  background:var(--paper); display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:8px; padding:22px; text-align:center;
+}
+.fc .back{transform:rotateY(180deg); background:var(--acc-bg); border-color:transparent}
+.fc .front .es{font-size:27px}
+.fc .back .en{font-family:var(--serif); font-size:23px; color:var(--acc-ink)}
+.fc .hintline{font-size:11.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted)}
+.fc-btns{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+.fc-btns .btn{justify-content:center}
+
+/* progress / end screen */
+.big{font-family:var(--serif); font-size:38px; line-height:1; letter-spacing:-.02em}
+.endstat{display:flex; gap:26px; align-items:baseline; margin:10px 0 4px}
+.endstat > div{display:flex; flex-direction:column}
+.endstat span{font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted)}
+
+/* lesson footer nav */
+.lessonnav{display:flex; justify-content:space-between; gap:14px; margin-top:40px; padding-top:20px;
+           border-top:1px solid var(--line); flex-wrap:wrap}
+.lessonnav .btn.ghost{border-color:var(--line)}
+
+/* home cards */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1px; background:var(--line);
+       border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:22px 0}
+.cards a{background:var(--card); padding:16px 18px; text-decoration:none; color:var(--ink); display:block}
+.cards a:hover{background:var(--acc-bg)}
+.cards b{display:block; font-family:var(--serif); font-size:17px; margin-bottom:2px}
+.cards span{font-size:13px; color:var(--muted); line-height:1.4}
+
+/* mobile */
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:static; max-height:none; overflow:visible; padding:10px 14px;
+        border-bottom:1px solid var(--line); display:flex; gap:6px; overflow-x:auto}
+  .rail h4{display:none}
+  .rail a{white-space:nowrap; border:1px solid var(--line); font-size:13px; padding:7px 11px}
+  .rail a.on{border-color:transparent}
+  main{padding:24px 18px 100px}
+  .top{padding:10px 14px; gap:10px}
+  .brand span{display:none}
+  .meter .bar{display:none}
+  .gcard{padding:18px 16px}
+  .opts.two{grid-template-columns:1fr}
+}
+@media print{
+  .top,.rail,.lessonnav,.btnrow,.gcard{display:none!important}
+  body{background:#fff; color:#000; font-size:11pt}
+  .chapter{display:block!important; max-width:none; page-break-after:always}
+  .spk{display:none}
+  .phr .row{grid-template-columns:1fr}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><b>Español para hablar</b><span id="crumb">Empieza aquí</span></div>
+  <div class="grow"></div>
+  <div class="meter" title="Chapters finished and drills passed">
+    <span id="xplabel">0 / 12</span>
+    <span class="bar"><i id="xpbar"></i></span>
+  </div>
+  <button class="iconbtn" id="themeBtn" title="Light / dark">◐</button>
+</header>
+
+<div class="shell">
+  <nav class="rail" id="rail">
+    <h4>Aprender</h4>
+    <a href="#home" data-go="home" class="on"><i>·</i>Empieza aquí</a>
+    <a href="#ch1" data-go="ch1"><i>1</i>Cómo funciona</a>
+    <a href="#ch2" data-go="ch2"><i>2</i>Pronombres</a>
+    <a href="#ch3" data-go="ch3"><i>3</i>Los 8 verbos</a>
+    <a href="#ch4" data-go="ch4"><i>4</i>Conectores</a>
+    <a href="#ch5" data-go="ch5"><i>5</i>Palabras clave</a>
+    <a href="#ch6" data-go="ch6"><i>6</i>Hablar con un desconocido</a>
+    <a href="#ch7" data-go="ch7"><i>7</i>La chuleta</a>
+    <h4>Jugar</h4>
+    <a href="#g1" data-go="g1"><i>◦</i>Construye la frase</a>
+    <a href="#g2" data-go="g2"><i>◦</i>Conectores</a>
+    <a href="#g3" data-go="g3"><i>◦</i>Verbos</a>
+    <a href="#g4" data-go="g4"><i>◦</i>Tarjetas</a>
+    <a href="#g5" data-go="g5"><i>◦</i>El desconocido</a>
+    <h4>Evaluar</h4>
+    <a href="#test" data-go="test"><i>✦</i>Examen 1–4</a>
+  </nav>
+
+  <main>
+
+  <!-- ============ HOME ============ -->
+  <section class="chapter on" id="home">
+    <div class="eyebrow">Curso corto · español de España</div>
+    <h1>De frases sueltas a conversaciones enteras.</h1>
+    <p class="lede">You already have phrases. What you're missing is the small machinery between them: one pronoun, one verb ending, one connector. Seven short chapters, then five drills that make it stick.</p>
+
+    <div class="note">
+      <span class="tag">Cómo usarlo</span>
+      <p><strong>Read a chapter in one sitting — five minutes each.</strong> Say every Spanish line out loud, even alone. Then play the drills for that chapter the same day, and again the next day. Twenty minutes a day beats three hours on Sunday, and it is the only reason people actually end up speaking.</p>
+    </div>
+
+    <h3>The plan</h3>
+    <div class="cards">
+      <a href="#ch1" data-go="ch1"><b>1 · Cómo funciona</b><span>Six rules and the sounds. Ten minutes that save you months.</span></a>
+      <a href="#ch2" data-go="ch2"><b>2 · Pronombres</b><span>I, you, we — and the two ways to say "you" in Spain.</span></a>
+      <a href="#ch3" data-go="ch3"><b>3 · Los 8 verbos</b><span>Eight verbs and five patterns carry 80% of what you'll say.</span></a>
+      <a href="#ch4" data-go="ch4"><b>4 · Conectores</b><span>The words that turn three sentences into one.</span></a>
+      <a href="#ch5" data-go="ch5"><b>5 · Palabras clave</b><span>~110 entries and 40 sentences, sorted by situation.</span></a>
+      <a href="#ch6" data-go="ch6"><b>6 · Un desconocido</b><span>A four-step script for talking to a stranger.</span></a>
+    </div>
+
+    <div class="btnrow" style="margin-top:18px">
+      <button class="btn" data-go="test">Hacer el examen de los capítulos 1–4 →</button>
+      <button class="btn ghost" data-go="ch1">Empezar por el principio</button>
+    </div>
+
+    <h3>Your starting point</h3>
+    <p>Because you're <strong>living in Spain</strong>, everything here is Castilian: <em class="es">vosotros</em>, <em class="es">vale</em>, <em class="es">coger</em>, "th" for <em class="es">c</em> and <em class="es">z</em>. Because you're <strong>Romanian</strong>, you have a quiet advantage — thousands of Latin words map almost one-to-one, and the endings follow predictable patterns.</p>
+    <div class="note ro">
+      <span class="tag">Ventaja rumana</span>
+      <p>Romanian <em>-ție</em> → Spanish <em>-ción</em> (<em>informație → información</em>). <em>-bil</em> → <em>-ble</em> (<em>posibil → posible</em>). <em>-itate</em> → <em>-idad</em> (<em>universitate → universidad</em>). When you're stuck for a word, try the Latin one in this shape before reaching for English — you'll be right more often than you'd think.</p>
+    </div>
+
+    <p class="small">Progress is saved in this browser only. Nothing is sent anywhere.</p>
+    <div class="btnrow"><button class="btn" data-go="ch1">Empezar → Capítulo 1</button></div>
+  </section>
+
+  <!-- ============ CH1 ============ -->
+  <section class="chapter" id="ch1">
+    <div class="eyebrow">Capítulo 1 · 10 minutos</div>
+    <h2>Cómo funciona el español</h2>
+    <p class="lede">Spanish is a language of <em>endings</em> and <em>small words</em>. Learn six rules and the grammar stops feeling random — you'll be able to guess forms you've never seen.</p>
+
+    <h3>Las seis reglas</h3>
+    <ol class="rules">
+      <li><strong>Word order is like English.</strong> <span class="es">Yo compro pan</span> — I buy bread. But <strong>adjectives go after the noun</strong>: <span class="es">un café solo</span> (a black coffee), <span class="es">una casa grande</span> (a big house). Saying it the English way is understood, just foreign-sounding.</li>
+      <li><strong>Every noun is <em>el</em> or <em>la</em>.</strong> Learn the article with the word from day one: <span class="es">el pan</span>, <span class="es">la leche</span>, <span class="es">el agua</span> (but <span class="es">el agua fría</span> — feminine, odd article). Wrong gender is a small mistake, not a wall. Most <em>-o</em> words are masculine, most <em>-a</em> are feminine, and <em>-ción / -dad / -tad / -umbre</em> are always feminine.</li>
+      <li><strong>Questions open with ¿ and close with ?</strong> <span class="es">¿Dónde está el baño?</span> The inverted mark tells you from the first word that a question is coming — genuinely useful when reading aloud.</li>
+      <li><strong>Negation is one word in front of the verb.</strong> <span class="es">No entiendo</span>, <span class="es">No, no lo sé</span>, <span class="es">No hay problema</span>. No "do", no "don't".</li>
+      <li><strong>There is no "do".</strong> <span class="es">¿Hablas inglés?</span> = <em>Do you speak English?</em> <span class="es">¿Tienes fuego?</span> = <em>Do you have a light?</em> The question mark does the work.</li>
+      <li><strong>The ending tells you who's speaking.</strong> <span class="es">Hablo</span> already means "I speak", so <span class="es">yo</span> is optional — and usually dropped unless you're contrasting: <span class="es">Yo soy rumano, él es español.</span></li>
+    </ol>
+
+    <div class="note ojo">
+      <span class="tag">El error nº1</span>
+      <p>Age, hunger, thirst and fear use <strong>tener</strong>, not "to be": <span class="es">Tengo 30 años</span> (I have 30 years), <span class="es">Tengo hambre</span> (I'm hungry), <span class="es">Tengo frío</span> (I'm cold). Saying <span class="es">soy 30 años</span> is the classic beginner tell.</p>
+    </div>
+
+    <h3>Sonidos: the five vowels and five traps</h3>
+    <p>Spanish spelling is honest — once you know these, you can pronounce any word you read.</p>
+    <div class="tbl-wrap">
+    <table class="tight">
+      <thead><tr><th>Letter</th><th>Sounds like</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>a e i o u</strong></td><td>"ah eh ee oh oo" — five <em>pure</em> vowels, short and clipped. Never glide them into "ay-ee".</td><td class="es">casa, mesa, sí, no, tú</td></tr>
+        <tr><td><strong>c</strong> + e/i, <strong>z</strong></td><td>"th" as in <em>think</em> (in Spain). <span class="es">gracias</span> = "grathias"</td><td class="es">gracias, cerveza, cinco</td></tr>
+        <tr><td><strong>h</strong></td><td>Always silent. Always.</td><td class="es">hola, hora, hablar</td></tr>
+        <tr><td><strong>j</strong>, <strong>g</strong> + e/i</td><td>Harsh "h" from the throat, like Scottish <em>loch</em></td><td class="es">jamón, trabajo, gente</td></tr>
+        <tr><td><strong>ll</strong>, <strong>y</strong></td><td>"y" as in <em>yes</em>. In most of Spain <span class="es">calle</span> sounds like "ca-ye"</td><td class="es">llave, calle, ayer</td></tr>
+        <tr><td><strong>ñ</strong></td><td>"ny" as in <em>canyon</em></td><td class="es">mañana, año, España</td></tr>
+        <tr><td><strong>r</strong> / <strong>rr</strong></td><td>Single r = one light tap (like the tt in <em>butter</em>). <strong>rr</strong> = trilled, three or four taps.</td><td class="es">pero / perro, caro / carro</td></tr>
+        <tr><td><strong>b</strong> / <strong>v</strong></td><td>Identical. Both a soft "b" with lips barely touching.</td><td class="es">vaca, bebida, vivir</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4 class="s">Dónde va el acento</h4>
+    <p>Two rules cover almost everything: words ending in a <strong>vowel, -n or -s</strong> stress the <em>second-to-last</em> syllable (<span class="es">ha<strong>bla</strong>s</span>, <span class="es">ca<strong>sa</strong></span>, <span class="es">ex<strong>a</strong>men</span>). Words ending in any other consonant stress the <em>last</em> syllable (<span class="es">ha<strong>blar</strong></span>, <span class="es">ciu<strong>dad</strong></span>). A written accent marks every exception — and it changes meaning: <span class="es">hablo</span> (I speak) / <span class="es">habló</span> (he spoke); <span class="es">esta</span> (this) / <span class="es">está</span> (is).</p>
+
+    <div class="note espana">
+      <span class="tag">En España</span>
+      <p>The "th" for <em>c</em>/<em>z</em> is Castilian. In Andalusia, the Canaries and Latin America you'll hear a plain "s" (<em>"grasias"</em>). Both are correct — nobody will blink if you use either.</p>
+    </div>
+
+    <div class="btnrow"><button class="btn" data-next-lesson="ch2">Siguiente: pronombres →</button></div>
+  </section>
+
+  <!-- ============ CH2 ============ -->
+  <section class="chapter" id="ch2">
+    <div class="eyebrow">Capítulo 2 · 8 minutos</div>
+    <h2>Pronombres: quién hace qué</h2>
+    <p class="lede">Spanish keeps its pronouns light — the verb already says who. You need them for emphasis, for objects ("give <em>it</em> to <em>me</em>"), and above all to choose correctly between <span class="es">tú</span> and <span class="es">usted</span>.</p>
+
+    <h3>Subject pronouns</h3>
+    <div class="tbl-wrap">
+    <table class="tight">
+      <thead><tr><th>Persona</th><th>Español</th><th>English</th><th>Who it's for</th></tr></thead>
+      <tbody>
+        <tr><td>1 sg</td><td class="es">yo</td><td>I</td><td>—</td></tr>
+        <tr><td>2 sg informal</td><td class="es">tú</td><td>you</td><td>Friends, colleagues, anyone under ~40, children</td></tr>
+        <tr><td>2 sg formal</td><td class="es">usted</td><td>you</td><td>Strangers older than you, officials, waiters in a formal place, your landlord</td></tr>
+        <tr><td>3 sg</td><td class="es">él / ella</td><td>he / she</td><td>—</td></tr>
+        <tr><td>1 pl</td><td class="es">nosotros / nosotras</td><td>we</td><td>Mixed group → <em>nosotros</em>; all women → <em>nosotras</em></td></tr>
+        <tr><td>2 pl informal</td><td class="es">vosotros / vosotras</td><td>you all</td><td>Spain only, group of friends</td></tr>
+        <tr><td>2 pl formal</td><td class="es">ustedes</td><td>you all</td><td>Formal group. In Latin America this replaces <em>vosotros</em> entirely.</td></tr>
+        <tr><td>3 pl</td><td class="es">ellos / ellas</td><td>they</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="note espana">
+      <span class="tag">En España</span>
+      <p><strong>Default to <span class="es">tú</span> with anyone under 50.</strong> Spain is one of the least formal Spanish-speaking countries — shopkeepers, bar staff and neighbours will call you <em>tú</em> within thirty seconds. Use <span class="es">usted</span> with the elderly, the police, a doctor, or anyone who addresses you as <em>usted</em> first. If in doubt, mirror them.</p>
+    </div>
+
+    <h3>Object pronouns — the ones that make you sound fluent</h3>
+    <p>These replace the thing or person being acted on. They go <strong>before</strong> the conjugated verb, or stuck to the end of an infinitive.</p>
+    <div class="tbl-wrap">
+    <table class="tight">
+      <thead><tr><th></th><th>Direct<br><span class="small">what? who?</span></th><th>Indirect<br><span class="small">to whom?</span></th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>me</td><td class="es">me</td><td class="es">me</td><td class="es">¿Me entiendes? · Me das el pan</td></tr>
+        <tr><td>you</td><td class="es">te</td><td class="es">te</td><td class="es">Te veo mañana · Te lo digo</td></tr>
+        <tr><td>him / it (m)</td><td class="es">lo</td><td class="es">le</td><td class="es">Lo tengo · Le doy el dinero</td></tr>
+        <tr><td>her / it (f)</td><td class="es">la</td><td class="es">le</td><td class="es">La conozco · Le digo la verdad</td></tr>
+        <tr><td>us</td><td class="es">nos</td><td class="es">nos</td><td class="es">¿Nos puedes ayudar?</td></tr>
+        <tr><td>you all</td><td class="es">os</td><td class="es">os</td><td class="es">Os espero abajo</td></tr>
+        <tr><td>them</td><td class="es">los / las</td><td class="es">les</td><td class="es">Los llamo luego · Les escribo</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><strong>The two-pronoun order: indirect first, direct second.</strong> <span class="es">Me lo das</span> (give it to me), <span class="es">Te lo digo</span> (I'm telling you), <span class="es">Se lo digo</span> (I'll tell him — <em>le</em> becomes <em>se</em> before <em>lo/la</em>). This is the single most "native" thing on this page.</p>
+    <div class="note truco">
+      <span class="tag">Truco</span>
+      <p>If a pronoun is attached to an infinitive, put the stress where it was: <span class="es">Quiero ver<strong>lo</strong></span> / <span class="es">Lo quiero <strong>ver</strong></span>. Both are correct and equally common. Pick one and stay with it.</p>
+    </div>
+
+    <h3>Reflexive: when the action comes back to you</h3>
+    <p>A small set of everyday verbs need the pronoun: <span class="es">me llamo</span> (I'm called), <span class="es">te levantas</span> (you get up), <span class="es">se va</span> (he's leaving), <span class="es">nos quedamos</span> (we stay). The pattern is the same six pronouns.</p>
+    <div class="phr">
+      <div class="row"><span class="es" data-say="Me llamo Pavel. ¿Y tú?">Me llamo Pavel. ¿Y tú?</span><span class="en">My name is Pavel. And you?</span><button class="spk" data-say="Me llamo Pavel. ¿Y tú?">▶</button></div>
+      <div class="row"><span class="es" data-say="Me voy a casa, que estoy cansado.">Me voy a casa, que estoy cansado.</span><span class="en">I'm going home, I'm tired.</span><button class="spk" data-say="Me voy a casa, que estoy cansado.">▶</button></div>
+      <div class="row"><span class="es" data-say="¿A qué te dedicas?">¿A qué te dedicas?</span><span class="en">What do you do for a living? <em>(the standard question)</em></span><button class="spk" data-say="¿A qué te dedicas?">▶</button></div>
+    </div>
+
+    <h3>Mío, tuyo, suyo — and pointing</h3>
+    <div class="tbl-wrap">
+    <table class="tight">
+      <thead><tr><th></th><th>masc.</th><th>fem.</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>my</td><td class="es">mi / mis</td><td class="es">mi / mis</td><td>Same for both genders — only plural changes</td></tr>
+        <tr><td>your</td><td class="es">tu / tus</td><td class="es">tu / tus</td><td class="es">tu casa, tus amigos</td></tr>
+        <tr><td>his / her / your (formal)</td><td class="es">su / sus</td><td class="es">su / sus</td><td>Ambiguous — clarify with <span class="es">de él / de ella</span></td></tr>
+        <tr><td>our</td><td class="es">nuestro / nuestros</td><td class="es">nuestra / nuestras</td><td>Agrees with the noun</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><strong>Pointing:</strong> <span class="es">este / esta</span> (this), <span class="es">ese / esa</span> (that, near you), <span class="es">aquel / aquella</span> (that over there). And the survivor: <span class="es">esto</span> — "this thing", gender-free, perfect when you don't know the noun. <span class="es">¿Qué es esto?</span></p>
+
+    <div class="note ojo">
+      <span class="tag">Ojo</span>
+      <p>Don't translate "it" mechanically. Spanish often drops it: <em>"I have it"</em> → <span class="es">Lo tengo</span> (needed), but <em>"It's raining"</em> → <span class="es">Llueve</span> (nothing). And <em>"I like it"</em> is not <span class="es">me gusta él</span> but <span class="es">me gusta</span> — the thing is the subject, you're the receiver.</p>
+    </div>
+
+    <div class="btnrow"><button class="btn" data-next-lesson="ch3">Siguiente: los 8 verbos →</button></div>
+  </section>
+
+  <!-- ============ CH3 ============ -->
+  <section class="chapter" id="ch3">
+    <div class="eyebrow">Capítulo 3 · el capítulo importante</div>
+    <h2>Ocho verbos que lo llevan todo</h2>
+    <p class="lede">You don't need a thousand verbs. You need eight, plus five patterns for bolting them together. This is the chapter to reread.</p>
+
+    <h3>First, the machine: three families, one set of endings</h3>
+    <p>Every Spanish verb ends in <strong>-ar</strong>, <strong>-er</strong> or <strong>-ir</strong>. Cut that off, add the ending for who's doing it. That's the whole present tense for regular verbs.</p>
+    <div class="tbl-wrap">
+    <table class="tight">
+      <thead><tr><th></th><th>hablar<br><span class="small">to speak</span></th><th>comer<br><span class="small">to eat</span></th><th>vivir<br><span class="small">to live</span></th></tr></thead>
+      <tbody>
+        <tr><td>yo</td><td class="es">hablo</td><td class="es">como</td><td class="es">vivo</td></tr>
+        <tr><td>tú</td><td class="es">hablas</td><td class="es">comes</td><td class="es">vives</td></tr>
+        <tr><td>él / ella / usted</td><td class="es">habla</td><td class="es">come</td><td class="es">vive</td></tr>
+        <tr><td>nosotros</td><td class="es">hablamos</td><td class="es">comemos</td><td class="es">vivimos</td></tr>
+        <tr><td>vosotros</td><td class="es">habláis</td><td class="es">coméis</td><td class="es">vivís</td></tr>
+        <tr><td>ellos / ustedes</td><td class="es">hablan</td><td class="es">comen</td><td class="es">viven</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note truco">
+      <span class="tag">Truco</span>
+      <p>Notice the stress patterns: <span class="es">ha<strong>bla</strong>mos</span> and <span class="es">ha<strong>bláis</strong></span>. The <em>vosotros</em> form carries a written accent in almost every present tense — <span class="es">habláis, coméis, vivís, tenéis, estáis</span> — the only exceptions are the one-syllable <span class="es">sois</span> and <span class="es">vais</span>. That accent is how you tell it from "we".</p>
+    </div>
+
+    <h3>Los ocho irregulares que usarás cada día</h3>
+    <div class="tbl-wrap">
+    <table class="tight">
+      <thead><tr><th></th><th>ser<br><span class="small">to be</span></th><th>estar<br><span class="small">to be (state)</span></th><th>tener<br><span class="small">to have</span></th><th>ir<br><span class="small">to go</span></th></tr></thead>
+      <tbody>
+        <tr><td>yo</td><td class="es">soy</td><td class="es">estoy</td><td class="es">tengo</td><td class="es">voy</td></tr>
+        <tr><td>tú</td><td class="es">eres</td><td class="es">estás</td><td class="es">tienes</td><td class="es">vas</td></tr>
+        <tr><td>él / usted</td><td class="es">es</td><td class="es">está</td><td class="es">tiene</td><td class="es">va</td></tr>
+        <tr><td>nosotros</td><td class="es">somos</td><td class="es">estamos</td><td class="es">tenemos</td><td class="es">vamos</td></tr>
+        <tr><td>vosotros</td><td class="es">sois</td><td class="es">estáis</td><td class="es">tenéis</td><td class="es">vais</td></tr>
+        <tr><td>ellos</td><td class="es">son</td><td class="es">están</td><td class="es">tienen</td><td class="es">van</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="tbl-wrap">
+    <table class="tight">
+      <thead><tr><th></th><th>querer<br><span class="small">to want</span></th><th>poder<br><span class="small">to be able</span></th><th>hacer<br><span class="small">to do/make</span></th><th>hay<br><span class="small">there is/are</span></th></tr></thead>
+      <tbody>
+        <tr><td>yo</td><td class="es">quiero</td><td class="es">puedo</td><td class="es">hago</td><td class="es">—</td></tr>
+        <tr><td>tú</td><td class="es">quieres</td><td class="es">puedes</td><td class="es">haces</td><td class="es">—</td></tr>
+        <tr><td>él / usted</td><td class="es">quiere</td><td class="es">puede</td><td class="es">hace</td><td class="es">hay</td></tr>
+        <tr><td>nosotros</td><td class="es">queremos</td><td class="es">podemos</td><td class="es">hacemos</td><td class="es">—</td></tr>
+        <tr><td>vosotros</td><td class="es">queréis</td><td class="es">podéis</td><td class="es">hacéis</td><td class="es">—</td></tr>
+        <tr><td>ellos</td><td class="es">quieren</td><td class="es">pueden</td><td class="es">hacen</td><td class="es">—</td></tr>
+      </tbody>
+    </table>
+    <caption><span class="es">Hay</span> never changes form. It's "there is" and "there are" at once: <span class="es">hay un baño</span>, <span class="es">hay dos baños</span>.</caption>
+    </div>
+
+    <h3>Ser o estar — the question everyone asks</h3>
+    <p>Both mean "to be". The split is a <em>rule</em>, not a feeling:</p>
+    <div class="tbl-wrap">
+    <table class="tight">
+      <thead><tr><th class="es">ser — identity</th><th class="es">estar — state &amp; place</th></tr></thead>
+      <tbody>
+        <tr><td class="es">Soy rumano.<br><span class="small">I'm Romanian.</span></td><td class="es">Estoy en Madrid.<br><span class="small">I'm in Madrid.</span></td></tr>
+        <tr><td class="es">Es profesora.<br><span class="small">She's a teacher.</span></td><td class="es">Está cansada.<br><span class="small">She's tired.</span></td></tr>
+        <tr><td class="es">Somos amigos.<br><span class="small">We're friends.</span></td><td class="es">Estamos bien.<br><span class="small">We're fine.</span></td></tr>
+        <tr><td class="es">Son las tres.<br><span class="small">It's three o'clock.</span></td><td class="es">Está cerrado.<br><span class="small">It's closed.</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Quick test: <strong>ser</strong> answers "what is it?" (origin, job, character, time, possession). <strong>Estar</strong> answers "how/where is it right now?" (location, mood, temporary condition). Same adjective, different meaning: <span class="es">es aburrido</span> = he's boring / <span class="es">está aburrido</span> = he's bored. <span class="es">es listo</span> = he's clever / <span class="es">está listo</span> = he's ready.</p>
+    <div class="note ojo">
+      <span class="tag">Ojo</span>
+      <p>Locations of <em>places</em> use estar: <span class="es">¿Dónde está la estación?</span> But the location of an <em>event</em> uses ser: <span class="es">La fiesta es en mi casa</span> (the party is at my place). And "there is" is always <span class="es">hay</span> — never <span class="es">está</span>.</p>
+    </div>
+
+    <h3>Las cinco piezas de Lego</h3>
+    <p>These five patterns turn a dictionary into speech. Learn them as chunks; the grammar inside them sorts itself out later.</p>
+    <div class="tbl-wrap">
+    <table class="tight">
+      <thead><tr><th>Pattern</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td class="es">Quiero + infinitivo</td><td>I want to…</td><td class="es">Quiero aprender español.</td></tr>
+        <tr><td class="es">Puedo + infinitivo</td><td>I can…</td><td class="es">No puedo hoy, mañana sí.</td></tr>
+        <tr><td class="es">Tengo que + infinitivo</td><td>I have to…</td><td class="es">Tengo que trabajar.</td></tr>
+        <tr><td class="es">Voy a + infinitivo</td><td>I'm going to… <span class="small">(the future)</span></td><td class="es">Voy a pedir la cuenta.</td></tr>
+        <tr><td class="es">Me gusta + nombre / infinitivo</td><td>I like…</td><td class="es">Me gusta el vino. Me gusta caminar.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><strong>They combine.</strong> <span class="es">Tengo que ir</span> · <span class="es">Quiero poder hablar</span> · <span class="es">Voy a tener que levantarme pronto</span> (I'm going to have to get up early). This one sentence, said slowly, is worth ten grammar lessons.</p>
+
+    <div class="note">
+      <span class="tag">Gustar works backwards</span>
+      <p><span class="es">Me gusta</span> literally means "it pleases me". So: <span class="es">me</span> / <span class="es">te</span> / <span class="es">le</span> / <span class="es">nos</span> / <span class="es">os</span> / <span class="es">les</span> + <span class="es">gusta</span> (one thing / a verb) or <span class="es">gustan</span> (plural things). <span class="es">Me gustan las tapas.</span> Same shape for <span class="es">encantar</span> (to love), <span class="es">doler</span> (to hurt), <span class="es">apetecer</span> (to fancy): <span class="es">Me duele la cabeza</span>, <span class="es">Me apetece un café</span>.</p>
+    </div>
+
+    <h3>Tener: the expressions you'll use hourly</h3>
+    <div class="chips">
+      <div><span class="es">tener hambre</span><span class="en">to be hungry</span></div>
+      <div><span class="es">tener sed</span><span class="en">to be thirsty</span></div>
+      <div><span class="es">tener sueño</span><span class="en">to be sleepy</span></div>
+      <div><span class="es">tener frío / calor</span><span class="en">to be cold / hot</span></div>
+      <div><span class="es">tener prisa</span><span class="en">to be in a hurry</span></div>
+      <div><span class="es">tener miedo</span><span class="en">to be afraid</span></div>
+      <div><span class="es">tener razón</span><span class="en">to be right</span></div>
+      <div><span class="es">tener suerte</span><span class="en">to be lucky</span></div>
+      <div><span class="es">tener ganas de</span><span class="en">to feel like</span></div>
+      <div><span class="es">tener que ver con</span><span class="en">to have to do with</span></div>
+    </div>
+
+    <h3>Ir: go, and the future for free</h3>
+    <div class="phr">
+      <div class="row"><span class="es" data-say="¿Cómo voy al centro?">¿Cómo voy al centro?</span><span class="en">How do I get to the centre?</span><button class="spk" data-say="¿Cómo voy al centro?">▶</button></div>
+      <div class="row"><span class="es" data-say="Voy a coger el metro.">Voy a coger el metro.</span><span class="en">I'm going to take the metro.</span><button class="spk" data-say="Voy a coger el metro.">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Vamos juntos?">¿Vamos juntos?</span><span class="en">Shall we go together?</span><button class="spk" data-say="¿Vamos juntos?">▶</button></div>
+    </div>
+    <div class="note espana">
+      <span class="tag">En España</span>
+      <p><span class="es">Coger</span> (to take/catch) is completely normal in Spain — <span class="es">cojo el bus</span>, <span class="es">coge el tren</span>. In Latin America it's vulgar, so locals there say <em>tomar</em>. If you learned Spanish from a Latin American teacher, this is the one word to switch back.</p>
+    </div>
+
+    <h3>And a real past tense — the Spanish one</h3>
+    <p>In Spain you'll hear the <strong>pretérito perfecto</strong> constantly: it's how people talk about today, this week, this trip.</p>
+    <p><span class="es">he · has · ha · hemos · habéis · han</span> + participle (<em>-ado</em> for -ar, <em>-ido</em> for -er/-ir).</p>
+    <div class="tbl-wrap">
+    <table class="tight">
+      <thead><tr><th>Español</th><th>English</th><th>Irregular participle</th></tr></thead>
+      <tbody>
+        <tr><td class="es">He comido</td><td>I've eaten / I ate</td><td class="es">hacer → hecho</td></tr>
+        <tr><td class="es">¿Has estado en Sevilla?</td><td>Have you been to Seville?</td><td class="es">decir → dicho</td></tr>
+        <tr><td class="es">Hoy he trabajado mucho</td><td>I've worked a lot today</td><td class="es">ver → visto</td></tr>
+        <tr><td class="es">No he entendido</td><td>I didn't catch that <span class="small">(the most useful sentence you'll own)</span></td><td class="es">poner → puesto</td></tr>
+        <tr><td class="es">¿Ya has comido?</td><td>Have you eaten yet?</td><td class="es">volver → vuelto</td></tr>
+        <tr><td class="es">Todavía no he visto nada</td><td>I haven't seen anything yet</td><td class="es">abrir → abierto</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="small">Use it with: <span class="es">hoy, esta mañana, esta semana, ya, todavía no, alguna vez, nunca</span>. For finished yesterday-and-before events, Spain also uses the simple past (<span class="es">ayer comí</span>) — but you can survive for months on <em>he + participle</em> alone, and nobody will misunderstand you.</p>
+
+    <h3>Twenty more verbs, sorted by usefulness</h3>
+    <div class="chips">
+      <div><span class="es">saber</span><span class="en">to know (facts) · sé</span></div>
+      <div><span class="es">conocer</span><span class="en">to know (people) · conozco</span></div>
+      <div><span class="es">decir</span><span class="en">to say · digo</span></div>
+      <div><span class="es">ver</span><span class="en">to see · veo</span></div>
+      <div><span class="es">dar</span><span class="en">to give · doy</span></div>
+      <div><span class="es">poner</span><span class="en">to put · pongo</span></div>
+      <div><span class="es">salir</span><span class="en">to go out · salgo</span></div>
+      <div><span class="es">venir</span><span class="en">to come · vengo</span></div>
+      <div><span class="es">llevar</span><span class="en">to carry / wear</span></div>
+      <div><span class="es">traer</span><span class="en">to bring · traigo</span></div>
+      <div><span class="es">pedir</span><span class="en">to ask for · pido</span></div>
+      <div><span class="es">preguntar</span><span class="en">to ask (a question)</span></div>
+      <div><span class="es">encontrar</span><span class="en">to find · encuentro</span></div>
+      <div><span class="es">buscar</span><span class="en">to look for</span></div>
+      <div><span class="es">esperar</span><span class="en">to wait / hope</span></div>
+      <div><span class="es">entender</span><span class="en">to understand · entiendo</span></div>
+      <div><span class="es">empezar</span><span class="en">to start · empiezo</span></div>
+      <div><span class="es">volver</span><span class="en">to return · vuelvo</span></div>
+      <div><span class="es">dormir</span><span class="en">to sleep · duermo</span></div>
+      <div><span class="es">comprar / pagar</span><span class="en">to buy / to pay</span></div>
+    </div>
+    <p class="small">The bracketed forms are the <em>yo</em> form when it's irregular — the one you need most when talking about yourself. Stem-changing verbs (<span class="es">e→ie</span>, <span class="es">o→ue</span>) only change where the stress falls: <span class="es">p<u>ue</u>do</span> but <span class="es">podemos</span>, <span class="es">p<u>ie</u>nso</span> but <span class="es">pensamos</span>.</p>
+
+    <div class="btnrow">
+      <button class="btn" data-go="g1">Pratícalo: construye frases →</button>
+      <button class="btn ghost" data-next-lesson="ch4">Siguiente capítulo</button>
+    </div>
+  </section>
+
+  <!-- ============ CH4 ============ -->
+  <section class="chapter" id="ch4">
+    <div class="eyebrow">Capítulo 4 · 8 minutos</div>
+    <h2>Conectores: de frases a discurso</h2>
+    <p class="lede">This is the chapter that changes how you sound. Someone with 500 words and good connectors sounds more fluent than someone with 2,000 words and none.</p>
+
+    <h3>Nivel 1 — the glue</h3>
+    <div class="tbl-wrap">
+    <table class="tight">
+      <thead><tr><th>Conector</th><th>English</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td class="es">y</td><td>and</td><td class="es">Quiero pan y queso.</td></tr>
+        <tr><td class="es">o</td><td>or</td><td class="es">¿Té o café?</td></tr>
+        <tr><td class="es">pero</td><td>but</td><td class="es">Me gusta, pero es caro.</td></tr>
+        <tr><td class="es">porque</td><td>because</td><td class="es">No voy porque trabajo.</td></tr>
+        <tr><td class="es">también</td><td>also / too</td><td class="es">Yo también.</td></tr>
+        <tr><td class="es">tampoco</td><td>neither / not either</td><td class="es">Yo tampoco.</td></tr>
+        <tr><td class="es">si</td><td>if</td><td class="es">Si quieres, vamos.</td></tr>
+        <tr><td class="es">que</td><td>that / which</td><td class="es">Creo que sí.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="small">Two sounds to notice: <span class="es">y</span> becomes <strong>e</strong> before a word starting with "i" sound (<span class="es">padre e hijo</span>), and <span class="es">o</span> becomes <strong>u</strong> before "o" (<span class="es">siete u ocho</span>). Small detail, instant native tell.</p>
+
+    <h3>Nivel 2 — telling a story in order</h3>
+    <div class="chips">
+      <div><span class="es">primero</span><span class="en">first</span></div>
+      <div><span class="es">después / luego</span><span class="en">then</span></div>
+      <div><span class="es">entonces</span><span class="en">so / then</span></div>
+      <div><span class="es">mientras</span><span class="en">while</span></div>
+      <div><span class="es">cuando</span><span class="en">when</span></div>
+      <div><span class="es">de repente</span><span class="en">suddenly</span></div>
+      <div><span class="es">al final</span><span class="en">in the end</span></div>
+      <div><span class="es">por último</span><span class="en">finally</span></div>
+    </div>
+
+    <h3>Nivel 3 — the ones that buy you time</h3>
+    <p>Every fluent speaker uses these to think while talking. They're not filler — they're the sound of someone composing a sentence instead of reciting one.</p>
+    <div class="tbl-wrap">
+    <table class="tight">
+      <thead><tr><th>Conector</th><th>English</th><th>How it sounds</th></tr></thead>
+      <tbody>
+        <tr><td class="es">bueno</td><td>well…</td><td>Softens an opening. <em class="es">Bueno, pues no sé.</em></td></tr>
+        <tr><td class="es">pues</td><td>well / so</td><td>Classic stall before an answer.</td></tr>
+        <tr><td class="es">es que…</td><td>the thing is…</td><td>Justifies, or apologises. <em class="es">Es que no puedo.</em></td></tr>
+        <tr><td class="es">o sea</td><td>I mean / that is</td><td>Reformulating. Very common.</td></tr>
+        <tr><td class="es">la verdad es que</td><td>to be honest</td><td>Adds sincerity before an opinion.</td></tr>
+        <tr><td class="es">creo que</td><td>I think that</td><td>Softer than stating flatly.</td></tr>
+        <tr><td class="es">me parece que</td><td>it seems to me</td><td>Slightly more hesitant.</td></tr>
+        <tr><td class="es">además</td><td>moreover / plus</td><td>Adds a second reason.</td></tr>
+        <tr><td class="es">aunque</td><td>although</td><td>Concedes. <em class="es">Aunque es caro, me gusta.</em></td></tr>
+        <tr><td class="es">sin embargo</td><td>however</td><td>Written register; in speech use <em class="es">pero</em>.</td></tr>
+        <tr><td class="es">por eso</td><td>that's why</td><td>Concludes.</td></tr>
+        <tr><td class="es">por ejemplo</td><td>for example</td><td>Buys a whole clause of time.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="note espana">
+      <span class="tag">En España</span>
+      <p><strong><span class="es">Vale</span></strong> is the national word: "okay", "right", "got it", "agreed". <span class="es">Vale, vale.</span> = yeah yeah, I hear you. <strong><span class="es">Mira</span></strong> opens a point ("look…"), <strong><span class="es">oye</span></strong> gets attention ("hey, listen"), <strong><span class="es">hombre</span></strong> softens everything — it works for women too (<span class="es">hombre, no sé</span>). Young people say <span class="es">en plan</span> where English says "like". Use <span class="es">vale</span> and <span class="es">pues</span> first; the rest will come to you by ear.</p>
+    </div>
+
+    <h3>La receta: how to stretch any sentence</h3>
+    <p>Your current level probably produces three-word sentences. Here's the same sentence growing, using only this chapter.</p>
+    <div class="tbl-wrap">
+    <table class="tight">
+      <thead><tr><th>Paso</th><th>Frase</th></tr></thead>
+      <tbody>
+        <tr><td>1 · core</td><td class="es">Quiero un café.</td></tr>
+        <tr><td>2 · + politeness</td><td class="es">Hola, buenos días. Quiero un café, por favor.</td></tr>
+        <tr><td>3 · + detail</td><td class="es">Quiero un café con leche, por favor, pero sin azúcar.</td></tr>
+        <tr><td>4 · + reason</td><td class="es">Quiero un café con leche, por favor, pero sin azúcar, es que estoy a dieta.</td></tr>
+        <tr><td>5 · + comment</td><td class="es">Bueno, pues quiero un café con leche, por favor, pero sin azúcar, es que estoy a dieta. ¡Gracias!</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>That's it. <strong>Core → politeness → detail → reason → comment.</strong> Five moves, and you're having a conversation instead of operating a vending machine.</p>
+
+    <div class="note truco">
+      <span class="tag">Regla de oro</span>
+      <p>Never learn a connector alone — learn it inside one sentence you can actually use. <span class="es">Es que…</span> is not a word, it's <span class="es">Es que no tengo tiempo</span>. Store sentences; assemble them later.</p>
+    </div>
+
+    <div class="btnrow">
+      <button class="btn" data-go="g2">Práctica: conectores →</button>
+      <button class="btn ghost" data-next-lesson="ch5">Siguiente capítulo</button>
+    </div>
+  </section>
+
+  <!-- ============ CH5 ============ -->
+  <section class="chapter" id="ch5">
+    <div class="eyebrow">Capítulo 5 · referencia</div>
+    <h2>Las palabras que hacen falta</h2>
+    <p class="lede">Not a dictionary — the short list that covers the situations you'll actually be in this week. Skim, don't memorise. The drills will find the gaps.</p>
+
+    <h4 class="s">Saludos y cortesía</h4>
+    <div class="chips">
+      <div><span class="es">hola</span><span class="en">hi</span></div>
+      <div><span class="es">buenos días</span><span class="en">good morning</span></div>
+      <div><span class="es">buenas</span><span class="en">hi <em>(casual, any time)</em></span></div>
+      <div><span class="es">buenas tardes</span><span class="en">good afternoon</span></div>
+      <div><span class="es">buenas noches</span><span class="en">good evening / night</span></div>
+      <div><span class="es">adiós</span><span class="en">goodbye</span></div>
+      <div><span class="es">hasta luego</span><span class="en">see you later</span></div>
+      <div><span class="es">hasta mañana</span><span class="en">see you tomorrow</span></div>
+      <div><span class="es">por favor</span><span class="en">please</span></div>
+      <div><span class="es">gracias</span><span class="en">thank you</span></div>
+      <div><span class="es">de nada</span><span class="en">you're welcome</span></div>
+      <div><span class="es">perdona / perdone</span><span class="en">sorry / excuse me</span></div>
+      <div><span class="es">disculpa</span><span class="en">excuse me</span></div>
+      <div><span class="es">vale</span><span class="en">okay</span></div>
+      <div><span class="es">claro</span><span class="en">of course</span></div>
+      <div><span class="es">con permiso</span><span class="en">excuse me <em>(passing by)</em></span></div>
+      <div><span class="es">encantado / encantada</span><span class="en">nice to meet you</span></div>
+      <div><span class="es">mucho gusto</span><span class="en">pleased to meet you</span></div>
+      <div><span class="es">¿qué tal?</span><span class="en">how's it going?</span></div>
+      <div><span class="es">bien, ¿y tú?</span><span class="en">good, and you?</span></div>
+    </div>
+
+    <h4 class="s">Preguntas — the seven words that unlock everything</h4>
+    <div class="chips">
+      <div><span class="es">qué</span><span class="en">what</span></div>
+      <div><span class="es">quién</span><span class="en">who</span></div>
+      <div><span class="es">dónde</span><span class="en">where</span></div>
+      <div><span class="es">cuándo</span><span class="en">when</span></div>
+      <div><span class="es">cómo</span><span class="en">how</span></div>
+      <div><span class="es">por qué</span><span class="en">why</span></div>
+      <div><span class="es">cuánto / cuánta</span><span class="en">how much</span></div>
+      <div><span class="es">cuántos / cuántas</span><span class="en">how many</span></div>
+      <div><span class="es">cuál</span><span class="en">which</span></div>
+      <div><span class="es">dónde está…</span><span class="en">where is…</span></div>
+      <div><span class="es">qué es esto</span><span class="en">what's this?</span></div>
+      <div><span class="es">cómo se dice…</span><span class="en">how do you say…</span></div>
+    </div>
+    <p class="small">All of them take a written accent in questions. In a sentence they lose it: <span class="es">el libro que quiero</span> (the book that I want) vs <span class="es">¿qué quieres?</span></p>
+
+    <h4 class="s">Números</h4>
+    <div class="chips">
+      <div><span class="es">uno, dos, tres</span><span class="en">1, 2, 3</span></div>
+      <div><span class="es">cuatro, cinco, seis</span><span class="en">4, 5, 6</span></div>
+      <div><span class="es">siete, ocho, nueve</span><span class="en">7, 8, 9</span></div>
+      <div><span class="es">diez, once, doce</span><span class="en">10, 11, 12</span></div>
+      <div><span class="es">trece … diecinueve</span><span class="en">13 … 19</span></div>
+      <div><span class="es">veinte</span><span class="en">20</span></div>
+      <div><span class="es">treinta, cuarenta</span><span class="en">30, 40</span></div>
+      <div><span class="es">cincuenta, cien</span><span class="en">50, 100</span></div>
+      <div><span class="es">mil</span><span class="en">1,000</span></div>
+      <div><span class="es">primero, segundo</span><span class="en">first, second</span></div>
+    </div>
+
+    <h4 class="s">El tiempo</h4>
+    <div class="chips">
+      <div><span class="es">hoy</span><span class="en">today</span></div>
+      <div><span class="es">mañana</span><span class="en">tomorrow / morning</span></div>
+      <div><span class="es">ayer</span><span class="en">yesterday</span></div>
+      <div><span class="es">ahora</span><span class="en">now</span></div>
+      <div><span class="es">luego</span><span class="en">later</span></div>
+      <div><span class="es">siempre</span><span class="en">always</span></div>
+      <div><span class="es">nunca</span><span class="en">never</span></div>
+      <div><span class="es">a veces</span><span class="en">sometimes</span></div>
+      <div><span class="es">ya</span><span class="en">already / right now</span></div>
+      <div><span class="es">todavía no</span><span class="en">not yet</span></div>
+      <div><span class="es">pronto</span><span class="en">soon</span></div>
+      <div><span class="es">tarde</span><span class="en">late / afternoon</span></div>
+      <div><span class="es">la semana</span><span class="en">week</span></div>
+      <div><span class="es">el mes</span><span class="en">month</span></div>
+      <div><span class="es">el año</span><span class="en">year</span></div>
+      <div><span class="es">el fin de semana</span><span class="en">weekend</span></div>
+    </div>
+
+    <h4 class="s">En la calle</h4>
+    <div class="chips">
+      <div><span class="es">la calle</span><span class="en">street</span></div>
+      <div><span class="es">la plaza</span><span class="en">square</span></div>
+      <div><span class="es">la esquina</span><span class="en">corner</span></div>
+      <div><span class="es">la acera</span><span class="en">pavement</span></div>
+      <div><span class="es">el semáforo</span><span class="en">traffic light</span></div>
+      <div><span class="es">la estación</span><span class="en">station</span></div>
+      <div><span class="es">el metro</span><span class="en">underground</span></div>
+      <div><span class="es">el autobús</span><span class="en">bus</span></div>
+      <div><span class="es">el tren</span><span class="en">train</span></div>
+      <div><span class="es">el billete</span><span class="en">ticket</span></div>
+      <div><span class="es">la parada</span><span class="en">stop</span></div>
+      <div><span class="es">cerca / lejos</span><span class="en">near / far</span></div>
+      <div><span class="es">a la derecha</span><span class="en">on the right</span></div>
+      <div><span class="es">a la izquierda</span><span class="en">on the left</span></div>
+      <div><span class="es">todo recto</span><span class="en">straight ahead</span></div>
+      <div><span class="es">el centro</span><span class="en">centre / downtown</span></div>
+    </div>
+
+    <h4 class="s">Bar y comida</h4>
+    <div class="chips">
+      <div><span class="es">el agua <em>(f.)</em></span><span class="en">water</span></div>
+      <div><span class="es">el café con leche</span><span class="en">milky coffee</span></div>
+      <div><span class="es">la cerveza</span><span class="en">beer</span></div>
+      <div><span class="es">el vino tinto</span><span class="en">red wine</span></div>
+      <div><span class="es">el pan</span><span class="en">bread</span></div>
+      <div><span class="es">el queso</span><span class="en">cheese</span></div>
+      <div><span class="es">la carne</span><span class="en">meat</span></div>
+      <div><span class="es">el pescado</span><span class="en">fish</span></div>
+      <div><span class="es">la tapa / el pincho</span><span class="en">small plate / small tapa</span></div>
+      <div><span class="es">la ración</span><span class="en">full plate to share</span></div>
+      <div><span class="es">la cuenta</span><span class="en">the bill</span></div>
+      <div><span class="es">la mesa</span><span class="en">table</span></div>
+      <div><span class="es">el desayuno</span><span class="en">breakfast</span></div>
+      <div><span class="es">la comida</span><span class="en">lunch / food</span></div>
+      <div><span class="es">la cena</span><span class="en">dinner</span></div>
+      <div><span class="es">sin hielo</span><span class="en">no ice</span></div>
+    </div>
+
+    <h4 class="s">Dinero y tiendas</h4>
+    <div class="chips">
+      <div><span class="es">el dinero</span><span class="en">money</span></div>
+      <div><span class="es">el efectivo</span><span class="en">cash</span></div>
+      <div><span class="es">la tarjeta</span><span class="en">card</span></div>
+      <div><span class="es">el precio</span><span class="en">price</span></div>
+      <div><span class="es">caro / barato</span><span class="en">expensive / cheap</span></div>
+      <div><span class="es">la tienda</span><span class="en">shop</span></div>
+      <div><span class="es">el mercado</span><span class="en">market</span></div>
+      <div><span class="es">la farmacia</span><span class="en">pharmacy</span></div>
+      <div><span class="es">abierto / cerrado</span><span class="en">open / closed</span></div>
+      <div><span class="es">la bolsa</span><span class="en">bag</span></div>
+    </div>
+
+    <h4 class="s">Ayuda y problemas</h4>
+    <div class="chips">
+      <div><span class="es">ayuda</span><span class="en">help</span></div>
+      <div><span class="es">socorro</span><span class="en">help! <em>(emergency)</em></span></div>
+      <div><span class="es">el baño / el aseo</span><span class="en">toilet</span></div>
+      <div><span class="es">el hospital</span><span class="en">hospital</span></div>
+      <div><span class="es">la policía</span><span class="en">police</span></div>
+      <div><span class="es">me he perdido</span><span class="en">I'm lost</span></div>
+      <div><span class="es">me duele aquí</span><span class="en">it hurts here</span></div>
+      <div><span class="es">no me encuentro bien</span><span class="en">I don't feel well</span></div>
+      <div><span class="es">he perdido el móvil</span><span class="en">I've lost my phone</span></div>
+      <div><span class="es">¿puede ayudarme?</span><span class="en">can you help me?</span></div>
+    </div>
+
+    <h3>Cuarenta frases para hablar con cualquiera</h3>
+    <p class="small">Tap any Spanish line to hear it. Read these aloud — they're chosen to be said, not read.</p>
+
+    <h4 class="s">Abrir la conversación</h4>
+    <div class="phr">
+      <div class="row"><span class="es" data-say="Perdona, ¿tienes un momento?">Perdona, ¿tienes un momento?</span><span class="en">Sorry, have you got a moment?</span><button class="spk" data-say="Perdona, ¿tienes un momento?">▶</button></div>
+      <div class="row"><span class="es" data-say="Perdona, ¿me puedes ayudar?">Perdona, ¿me puedes ayudar?</span><span class="en">Sorry, can you help me?</span><button class="spk" data-say="Perdona, ¿me puedes ayudar?">▶</button></div>
+      <div class="row"><span class="es" data-say="Estoy aprendiendo español, ¿me hablas despacio?">Estoy aprendiendo español, ¿me hablas despacio?</span><span class="en">I'm learning Spanish — could you speak slowly?</span><button class="spk" data-say="Estoy aprendiendo español, ¿me hablas despacio?">▶</button></div>
+      <div class="row"><span class="es" data-say="Perdona, ¿hablas inglés?">Perdona, ¿hablas inglés?</span><span class="en">Sorry, do you speak English?</span><button class="spk" data-say="Perdona, ¿hablas inglés?">▶</button></div>
+      <div class="row"><span class="es" data-say="Soy de Rumanía, llevo poco tiempo aquí.">Soy de Rumanía, llevo poco tiempo aquí.</span><span class="en">I'm from Romania, I've been here a short while.</span><button class="spk" data-say="Soy de Rumanía, llevo poco tiempo aquí.">▶</button></div>
+    </div>
+
+    <h4 class="s">Cuando no entiendes</h4>
+    <div class="phr">
+      <div class="row"><span class="es" data-say="No he entendido.">No he entendido.</span><span class="en">I didn't catch that.</span><button class="spk" data-say="No he entendido.">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Puedes repetir, por favor?">¿Puedes repetir, por favor?</span><span class="en">Could you repeat that, please?</span><button class="spk" data-say="¿Puedes repetir, por favor?">▶</button></div>
+      <div class="row"><span class="es" data-say="Más despacio, por favor.">Más despacio, por favor.</span><span class="en">Slower, please.</span><button class="spk" data-say="Más despacio, por favor.">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Cómo se dice esto en español?">¿Cómo se dice esto en español?</span><span class="en">How do you say this in Spanish?</span><button class="spk" data-say="¿Cómo se dice esto en español?">▶</button></div>
+      <div class="row"><span class="es" data-say="No sé cómo se dice, pero...">No sé cómo se dice, pero…</span><span class="en">I don't know how to say it, but…</span><button class="spk" data-say="No sé cómo se dice, pero...">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Lo puedes escribir?">¿Lo puedes escribir?</span><span class="en">Can you write it down?</span><button class="spk" data-say="¿Lo puedes escribir?">▶</button></div>
+      <div class="row"><span class="es" data-say="Un momento, estoy pensando.">Un momento, estoy pensando.</span><span class="en">One moment, I'm thinking.</span><button class="spk" data-say="Un momento, estoy pensando.">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Qué significa esta palabra?">¿Qué significa esta palabra?</span><span class="en">What does this word mean?</span><button class="spk" data-say="¿Qué significa esta palabra?">▶</button></div>
+    </div>
+
+    <h4 class="s">Pedir y comprar</h4>
+    <div class="phr">
+      <div class="row"><span class="es" data-say="¿Me pones un café con leche, por favor?">¿Me pones un café con leche, por favor?</span><span class="en">Could I have a milky coffee? <em>(bar Spanish)</em></span><button class="spk" data-say="¿Me pones un café con leche, por favor?">▶</button></div>
+      <div class="row"><span class="es" data-say="Para mí, una caña y una ración de patatas.">Para mí, una caña y una ración de patatas.</span><span class="en">For me, a small beer and a plate of potatoes.</span><button class="spk" data-say="Para mí, una caña y una ración de patatas.">▶</button></div>
+      <div class="row"><span class="es" data-say="La cuenta, cuando puedas.">La cuenta, cuando puedas.</span><span class="en">The bill, when you can.</span><button class="spk" data-say="La cuenta, cuando puedas.">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Cuánto cuesta esto?">¿Cuánto cuesta esto?</span><span class="en">How much is this?</span><button class="spk" data-say="¿Cuánto cuesta esto?">▶</button></div>
+      <div class="row"><span class="es" data-say="Solo estoy mirando, gracias.">Solo estoy mirando, gracias.</span><span class="en">Just looking, thanks.</span><button class="spk" data-say="Solo estoy mirando, gracias.">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Puedo pagar con tarjeta?">¿Puedo pagar con tarjeta?</span><span class="en">Can I pay by card?</span><button class="spk" data-say="¿Puedo pagar con tarjeta?">▶</button></div>
+      <div class="row"><span class="es" data-say="Sin hielo, por favor.">Sin hielo, por favor.</span><span class="en">No ice, please.</span><button class="spk" data-say="Sin hielo, por favor.">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Me lo pones para llevar?">¿Me lo pones para llevar?</span><span class="en">Could I get it to take away?</span><button class="spk" data-say="¿Me lo pones para llevar?">▶</button></div>
+    </div>
+
+    <h4 class="s">Si algo va mal</h4>
+    <div class="phr">
+      <div class="row"><span class="es" data-say="Perdona, esto no funciona.">Perdona, esto no funciona.</span><span class="en">Sorry, this doesn't work.</span><button class="spk" data-say="Perdona, esto no funciona.">▶</button></div>
+      <div class="row"><span class="es" data-say="He perdido la cartera.">He perdido la cartera.</span><span class="en">I've lost my wallet.</span><button class="spk" data-say="He perdido la cartera.">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Puedes llamar a un médico?">¿Puedes llamar a un médico?</span><span class="en">Can you call a doctor?</span><button class="spk" data-say="¿Puedes llamar a un médico?">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Dónde está la farmacia más cercana?">¿Dónde está la farmacia más cercana?</span><span class="en">Where's the nearest pharmacy?</span><button class="spk" data-say="¿Dónde está la farmacia más cercana?">▶</button></div>
+    </div>
+
+    <h4 class="s">Orientarse</h4>
+    <div class="phr">
+      <div class="row"><span class="es" data-say="Perdona, ¿dónde está la estación?">Perdona, ¿dónde está la estación?</span><span class="en">Sorry, where's the station?</span><button class="spk" data-say="Perdona, ¿dónde está la estación?">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Está muy lejos?">¿Está muy lejos?</span><span class="en">Is it very far?</span><button class="spk" data-say="¿Está muy lejos?">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Puedo ir andando?">¿Puedo ir andando?</span><span class="en">Can I walk there?</span><button class="spk" data-say="¿Puedo ir andando?">▶</button></div>
+      <div class="row"><span class="es" data-say="Creo que me he perdido.">Creo que me he perdido.</span><span class="en">I think I'm lost.</span><button class="spk" data-say="Creo que me he perdido.">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Me lo puedes mostrar en el mapa?">¿Me lo puedes mostrar en el mapa?</span><span class="en">Can you show me on the map?</span><button class="spk" data-say="¿Me lo puedes mostrar en el mapa?">▶</button></div>
+    </div>
+
+    <h4 class="s">Small talk y cerrar</h4>
+    <div class="phr">
+      <div class="row"><span class="es" data-say="¿De dónde eres?">¿De dónde eres?</span><span class="en">Where are you from?</span><button class="spk" data-say="¿De dónde eres?">▶</button></div>
+      <div class="row"><span class="es" data-say="¿A qué te dedicas?">¿A qué te dedicas?</span><span class="en">What do you do?</span><button class="spk" data-say="¿A qué te dedicas?">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Qué me recomiendas aquí?">¿Qué me recomiendas aquí?</span><span class="en">What would you recommend here?</span><button class="spk" data-say="¿Qué me recomiendas aquí?">▶</button></div>
+      <div class="row"><span class="es" data-say="Qué sitio más bonito, ¿no?">Qué sitio más bonito, ¿no?</span><span class="en">What a lovely place, isn't it?</span><button class="spk" data-say="Qué sitio más bonito, ¿no?">▶</button></div>
+      <div class="row"><span class="es" data-say="Me encanta vivir aquí.">Me encanta vivir aquí.</span><span class="en">I love living here.</span><button class="spk" data-say="Me encanta vivir aquí.">▶</button></div>
+      <div class="row"><span class="es" data-say="¿Nos vemos otro día?">¿Nos vemos otro día?</span><span class="en">Shall we meet another day?</span><button class="spk" data-say="¿Nos vemos otro día?">▶</button></div>
+      <div class="row"><span class="es" data-say="Me lo he pasado muy bien contigo.">Me lo he pasado muy bien contigo.</span><span class="en">I've really enjoyed talking to you.</span><button class="spk" data-say="Me lo he pasado muy bien contigo.">▶</button></div>
+      <div class="row"><span class="es" data-say="Bueno, me tengo que ir. ¡Muchas gracias!">Bueno, me tengo que ir. ¡Muchas gracias!</span><span class="en">Right, I have to go. Thanks a lot!</span><button class="spk" data-say="Bueno, me tengo que ir. ¡Muchas gracias!">▶</button></div>
+      <div class="row"><span class="es" data-say="Que tengas un buen día.">Que tengas un buen día.</span><span class="en">Have a good day.</span><button class="spk" data-say="Que tengas un buen día.">▶</button></div>
+      <div class="row"><span class="es" data-say="¡Hasta luego! Cuídate.">¡Hasta luego! Cuídate.</span><span class="en">See you! Take care.</span><button class="spk" data-say="¡Hasta luego! Cuídate.">▶</button></div>
+    </div>
+
+    <div class="btnrow">
+      <button class="btn" data-go="g4">Practica con tarjetas →</button>
+      <button class="btn ghost" data-next-lesson="ch6">Siguiente capítulo</button>
+    </div>
+  </section>
+
+  <!-- ============ CH6 ============ -->
+  <section class="chapter" id="ch6">
+    <div class="eyebrow">Capítulo 6 · el objetivo</div>
+    <h2>Hablar con un desconocido</h2>
+    <p class="lede">A conversation with a stranger has a shape. Four moves, and you never have to invent what to say next.</p>
+
+    <h3>La fórmula de cuatro pasos</h3>
+    <ol class="rules">
+      <li><strong>Abre.</strong> <span class="es">Hola, buenas.</span> / <span class="es">Perdona, ¿me ayudas un momento?</span> — start with a greeting and a reason. Never a bare question.</li>
+      <li><strong>Sitúate.</strong> <span class="es">Me llamo Pavel, soy rumano, vivo aquí desde marzo.</span> Give three facts: name, origin, situation. It gives them something to ask about.</li>
+      <li><strong>Pregunta.</strong> <span class="es">¿Y tú? ¿Eres de aquí? ¿Qué me recomiendas?</span> The whole conversation is now their turn — and you get to listen, which is much easier than talking.</li>
+      <li><strong>Cierra.</strong> <span class="es">Bueno, me tengo que ir. ¡Muchas gracias, que tengas un buen día!</span> Always close explicitly. Drifting away feels rude here.</li>
+    </ol>
+
+    <h3>Diálogo real · en el bar</h3>
+    <p class="small">Casual Spanish, as spoken in Madrid or Valencia. Note how much is fragments — nobody speaks in full sentences.</p>
+    <div class="phr">
+      <div class="row"><span class="es" data-say="Buenas, ¿qué te pongo?">Buenas, ¿qué te pongo?</span><span class="en">Hi, what can I get you?</span><button class="spk" data-say="Buenas, ¿qué te pongo?">▶</button></div>
+      <div class="row"><span class="es" data-say="Hola, buenas. ¿Me pones un café con leche y una tostada?">Hola, buenas. ¿Me pones un café con leche y una tostada?</span><span class="en">Hi. Could I get a milky coffee and a toastie?</span><button class="spk" data-say="Hola, buenas. ¿Me pones un café con leche y una tostada?">▶</button></div>
+      <div class="row"><span class="es" data-say="Marchando. ¿Algo más?">Marchando. ¿Algo más?</span><span class="en">Coming up. Anything else?</span><button class="spk" data-say="Marchando. ¿Algo más?">▶</button></div>
+      <div class="row"><span class="es" data-say="Nada más, gracias. ¿Cuánto es?">Nada más, gracias. ¿Cuánto es?</span><span class="en">That's all, thanks. How much is it?</span><button class="spk" data-say="Nada más, gracias. ¿Cuánto es?">▶</button></div>
+      <div class="row"><span class="es" data-say="Tres veinte. ¿Efectivo o tarjeta?">Tres veinte. ¿Efectivo o tarjeta?</span><span class="en">Three twenty. Cash or card?</span><button class="spk" data-say="Tres veinte. ¿Efectivo o tarjeta?">▶</button></div>
+      <div class="row"><span class="es" data-say="Con tarjeta, por favor. Quédate con el cambio.">Con tarjeta, por favor. Quédate con el cambio.</span><span class="en">Card, please. Keep the change.</span><button class="spk" data-say="Con tarjeta, por favor. Quédate con el cambio.">▶</button></div>
+      <div class="row"><span class="es" data-say="Gracias, ¡hasta luego!">Gracias, ¡hasta luego!</span><span class="en">Thanks, see you!</span><button class="spk" data-say="Gracias, ¡hasta luego!">▶</button></div>
+    </div>
+
+    <h3>Diálogo real · conociendo a alguien</h3>
+    <div class="phr">
+      <div class="row"><span class="es" data-say="Hola, ¿te importa si me siento aquí?">Hola, ¿te importa si me siento aquí?</span><span class="en">Hi, do you mind if I sit here?</span><button class="spk" data-say="Hola, ¿te importa si me siento aquí?">▶</button></div>
+      <div class="row"><span class="es" data-say="Claro, siéntate. ¿De dónde eres? Por el acento...">Claro, siéntate. ¿De dónde eres? Por el acento…</span><span class="en">Sure, sit down. Where are you from? From the accent…</span><button class="spk" data-say="Claro, siéntate. ¿De dónde eres? Por el acento...">▶</button></div>
+      <div class="row"><span class="es" data-say="De Rumanía. Llevo seis meses viviendo aquí, en el centro.">De Rumanía. Llevo seis meses viviendo aquí, en el centro.</span><span class="en">From Romania. I've been living here six months, in the centre.</span><button class="spk" data-say="De Rumanía. Llevo seis meses viviendo aquí, en el centro.">▶</button></div>
+      <div class="row"><span class="es" data-say="¡Qué bien! ¿Y qué tal se te da el español?">¡Qué bien! ¿Y qué tal se te da el español?</span><span class="en">Nice! And how's your Spanish going?</span><button class="spk" data-say="¡Qué bien! ¿Y qué tal se te da el español?">▶</button></div>
+      <div class="row"><span class="es" data-say="Poco a poco. Entiendo bastante, pero hablar me cuesta.">Poco a poco. Entiendo bastante, pero hablar me cuesta.</span><span class="en">Bit by bit. I understand a fair amount, but speaking is hard for me.</span><button class="spk" data-say="Poco a poco. Entiendo bastante, pero hablar me cuesta.">▶</button></div>
+      <div class="row"><span class="es" data-say="Se te entiende perfectamente. Sigue así.">Se te entiende perfectamente. Sigue así.</span><span class="en">You're perfectly understandable. Keep it up.</span><button class="spk" data-say="Se te entiende perfectamente. Sigue así.">▶</button></div>
+    </div>
+    <div class="note truco">
+      <span class="tag">Frase de oro</span>
+      <p><span class="es">Entiendo bastante, pero hablar me cuesta.</span> Say this once in a conversation and you've done three things: explained yourself, been honest, and used a dative pronoun plus a verb that takes practice. People relax immediately — and slow down.</p>
+    </div>
+
+    <h3>El kit de reparación</h3>
+    <p>Conversations break. These fix them without switching to English.</p>
+    <div class="chips">
+      <div><span class="es">¿Perdona?</span><span class="en">Sorry? <em>(didn't hear)</em></span></div>
+      <div><span class="es">No te he entendido</span><span class="en">I didn't get that</span></div>
+      <div><span class="es">Más despacio</span><span class="en">more slowly</span></div>
+      <div><span class="es">Otra vez, por favor</span><span class="en">again, please</span></div>
+      <div><span class="es">¿Cómo?</span><span class="en">come again? <em>(casual)</em></span></div>
+      <div><span class="es">¿Qué significa…?</span><span class="en">what does … mean?</span></div>
+      <div><span class="es">¿Se escribe con…?</span><span class="en">is it spelled with…?</span></div>
+      <div><span class="es">Estoy aprendiendo</span><span class="en">I'm learning</span></div>
+    </div>
+
+    <div class="note espana">
+      <span class="tag">Código local</span>
+      <p><strong>Two kisses</strong>, one on each cheek, when meeting women socially, and usually between women too; men shake hands or do a half-hug. Nobody enforces which cheek first — follow their lead and you'll be fine. In shops, a <span class="es">hola</span> or <span class="es">buenas</span> on entering is expected — walking in silently reads as cold. Bars: you order at the counter, <span class="es">¿me pones…?</span> is the natural verb, not <span class="es">quiero</span>. Lunch is 14:00, dinner 21:30 or later — nobody's eating at seven. Tipping is small change or nothing.</p>
+    </div>
+
+    <h3>Las diez reglas que de verdad importan</h3>
+    <ol class="rules">
+      <li><strong>Learn sentences, not words.</strong> A word is a guess; a sentence is a thing you already know how to say. Every new word goes into a sentence you'd actually use this week.</li>
+      <li><strong>Speak before you're ready.</strong> The gap between understanding and speaking is closed only by speaking badly for a while. There is no other route.</li>
+      <li><strong>Twenty minutes daily beats three hours on Sunday.</strong> Language is a habit, not a project. Same time, every day, no negotiation.</li>
+      <li><strong>Read aloud, always.</strong> Silent reading builds recognition; your mouth needs the other skill. Even alone in the kitchen.</li>
+      <li><strong>Shadow one minute of audio a day.</strong> Play a Spanish clip, then speak along with it, copying the melody. Accent lives in rhythm, not in individual sounds.</li>
+      <li><strong>Don't translate in real time.</strong> If you're assembling English → Spanish, you'll stall after four words. Learn whole chunks so they arrive pre-built.</li>
+      <li><strong>Ask for the word, not the translation.</strong> <span class="es">¿Cómo se dice…?</span> keeps you inside Spanish. Switching to English mid-sentence costs you the practice.</li>
+      <li><strong>Circumlocute.</strong> Forget <em>"screwdriver"</em>? Say <span class="es">la cosa que usas para los tornillos</span>. This is a real skill, and it's how natives talk too.</li>
+      <li><strong>Collect your mistakes.</strong> Keep a note of what you got corrected on and reread it weekly. Your errors are a much shorter list than the language.</li>
+      <li><strong>Get one conversation partner a week.</strong> Intercambio nights, a neighbour, a colleague. One awkward hour is worth ten app lessons.</li>
+    </ol>
+
+    <div class="btnrow">
+      <button class="btn" data-go="g5">Simulador: el desconocido →</button>
+      <button class="btn ghost" data-next-lesson="ch7">Siguiente capítulo</button>
+    </div>
+  </section>
+
+  <!-- ============ CH7 ============ -->
+  <section class="chapter" id="ch7">
+    <div class="eyebrow">Capítulo 7 · imprímelo</div>
+    <h2>La chuleta</h2>
+    <p class="lede">One page, everything essential. Print it (Ctrl+P) and keep it in your wallet — or your phone's notes.</p>
+
+    <h3>Pronombres</h3>
+    <p><span class="es">yo · tú · él/ella · usted</span> · <span class="es">nosotros · vosotros · ellos · ustedes</span><br>
+    Objects: <span class="es">me · te · lo/la · nos · os · los/las</span> · indirect: <span class="es">me · te · le · nos · os · les</span></p>
+
+    <h3>Los ocho verbos</h3>
+    <div class="tbl-wrap">
+    <table class="tight">
+      <thead><tr><th> </th><th>ser</th><th>estar</th><th>tener</th><th>ir</th><th>querer</th><th>poder</th><th>hacer</th><th>hay</th></tr></thead>
+      <tbody>
+        <tr><td>yo</td><td class="es">soy</td><td class="es">estoy</td><td class="es">tengo</td><td class="es">voy</td><td class="es">quiero</td><td class="es">puedo</td><td class="es">hago</td><td class="es">—</td></tr>
+        <tr><td>tú</td><td class="es">eres</td><td class="es">estás</td><td class="es">tienes</td><td class="es">vas</td><td class="es">quieres</td><td class="es">puedes</td><td class="es">haces</td><td class="es">—</td></tr>
+        <tr><td>él</td><td class="es">es</td><td class="es">está</td><td class="es">tiene</td><td class="es">va</td><td class="es">quiere</td><td class="es">puede</td><td class="es">hace</td><td class="es">hay</td></tr>
+        <tr><td>nos.</td><td class="es">somos</td><td class="es">estamos</td><td class="es">tenemos</td><td class="es">vamos</td><td class="es">queremos</td><td class="es">podemos</td><td class="es">hacemos</td><td class="es">—</td></tr>
+        <tr><td>vos.</td><td class="es">sois</td><td class="es">estáis</td><td class="es">tenéis</td><td class="es">vais</td><td class="es">queréis</td><td class="es">podéis</td><td class="es">hacéis</td><td class="es">—</td></tr>
+        <tr><td>ellos</td><td class="es">son</td><td class="es">están</td><td class="es">tienen</td><td class="es">van</td><td class="es">quieren</td><td class="es">pueden</td><td class="es">hacen</td><td class="es">—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="small">Regular: <span class="es">hablo -as -a -amos -áis -an</span> · <span class="es">como -es -e -emos -éis -en</span> · <span class="es">vivo -es -e -imos -ís -en</span></p>
+
+    <h3>Los cinco patrones</h3>
+    <p><span class="es">Quiero + inf · Puedo + inf · Tengo que + inf · Voy a + inf · Me gusta + inf/nombre</span></p>
+    <p><span class="es">Me duele… · Tengo hambre/sed/sueño/frío/calor/prisa · Hay… · ¿Dónde está…?</span></p>
+
+    <h3>Conectores</h3>
+    <p><span class="es">y · o · pero · porque · también · tampoco · si · que</span><br>
+    <span class="es">primero · después · entonces · mientras · cuando · al final</span><br>
+    <span class="es">bueno · pues · es que… · o sea · creo que · aunque · además · por eso · la verdad es que</span></p>
+
+    <h3>Las veinte frases que más usarás</h3>
+    <div class="chips">
+      <div><span class="es">Hola, buenas</span><span class="en">hi there</span></div>
+      <div><span class="es">Por favor / gracias</span><span class="en">please / thanks</span></div>
+      <div><span class="es">Perdona</span><span class="en">excuse me</span></div>
+      <div><span class="es">No entiendo</span><span class="en">I don't understand</span></div>
+      <div><span class="es">No he entendido</span><span class="en">I didn't catch that</span></div>
+      <div><span class="es">Más despacio, por favor</span><span class="en">slower, please</span></div>
+      <div><span class="es">¿Cómo se dice…?</span><span class="en">how do you say…?</span></div>
+      <div><span class="es">¿Qué significa…?</span><span class="en">what does … mean?</span></div>
+      <div><span class="es">¿Cuánto cuesta?</span><span class="en">how much is it?</span></div>
+      <div><span class="es">¿Dónde está el baño?</span><span class="en">where's the toilet?</span></div>
+      <div><span class="es">La cuenta, por favor</span><span class="en">the bill, please</span></div>
+      <div><span class="es">¿Me pones…?</span><span class="en">could I have…?</span></div>
+      <div><span class="es">Quiero… / Quisiera…</span><span class="en">I want / I'd like</span></div>
+      <div><span class="es">Tengo que irme</span><span class="en">I have to go</span></div>
+      <div><span class="es">Estoy aprendiendo</span><span class="en">I'm learning</span></div>
+      <div><span class="es">Habla más despacio</span><span class="en">speak more slowly</span></div>
+      <div><span class="es">¿Puedes repetir?</span><span class="en">can you repeat?</span></div>
+      <div><span class="es">Me gusta mucho</span><span class="en">I really like it</span></div>
+      <div><span class="es">Vale, perfecto</span><span class="en">okay, perfect</span></div>
+      <div><span class="es">¡Hasta luego!</span><span class="en">see you!</span></div>
+    </div>
+
+    <h3>Tu plan de siete días</h3>
+    <ol class="rules">
+      <li><strong>Día 1.</strong> Chapters 1–2 + the sentence and connector drills. Learn your self-introduction out loud, five times.</li>
+      <li><strong>Día 2.</strong> Chapter 3 verb table + verb drill until you get 8/10. Say the six <em>yo</em> forms while walking.</li>
+      <li><strong>Día 3.</strong> Chapter 4. Take three of your own sentences and stretch each one with a connector.</li>
+      <li><strong>Día 4.</strong> Chapter 5 flashcards, 20 minutes. Order something in Spanish, in real life.</li>
+      <li><strong>Día 5.</strong> Chapter 6. Read the two dialogues aloud, both parts, twice.</li>
+      <li><strong>Día 6.</strong> All five drills. Any question you got wrong, write out by hand.</li>
+      <li><strong>Día 7.</strong> One real conversation of at least five minutes. Then come back and beat your drill scores.</li>
+    </ol>
+
+    <div class="btnrow">
+      <button class="btn" data-go="g5">Jugar los cinco juegos →</button>
+      <button class="btn ghost" onclick="window.print()">Imprimir la chuleta</button>
+    </div>
+  </section>
+
+  <!-- ============ GAMES ============ -->
+  <section class="chapter" id="g1">
+    <div class="eyebrow">Juego 1 · frases</div>
+    <h2>Construye la frase</h2>
+    <p class="lede">Tap the tiles in the right order. Spanish word order is close to English — the traps are all in the small words.</p>
+    <div class="gcard" id="g1card"></div>
+  </section>
+
+  <section class="chapter" id="g2">
+    <div class="eyebrow">Juego 2 · conectores</div>
+    <h2>El conector correcto</h2>
+    <p class="lede">One gap, four options. Read the whole sentence in your head before you choose — the second half usually decides it.</p>
+    <div class="gcard" id="g2card"></div>
+  </section>
+
+  <section class="chapter" id="g3">
+    <div class="eyebrow">Juego 3 · verbos</div>
+    <h2>Conjuga</h2>
+    <p class="lede">Type the missing form. Accents matter — but if you miss one, I'll tell you rather than count it against you.</p>
+    <div class="gcard" id="g3card"></div>
+  </section>
+
+  <section class="chapter" id="g4">
+    <div class="eyebrow">Juego 4 · vocabulario</div>
+    <h2>Tarjetas</h2>
+    <p class="lede">Sentence-level flashcards. Tap to flip, then be honest: <em>otra vez</em> puts it back in the pile.</p>
+    <div class="gcard" id="g4card"></div>
+  </section>
+
+  <section class="chapter" id="g5">
+    <div class="eyebrow">Juego 5 · conversación</div>
+    <h2>El desconocido</h2>
+    <p class="lede">Seven moments from one afternoon in Spain. Pick what you'd actually say — then read why.</p>
+    <div class="gcard" id="g5card"></div>
+  </section>
+
+  <section class="chapter" id="test">
+    <div class="eyebrow">Examen · capítulos 1–4</div>
+    <h2>¿Lo tienes?</h2>
+    <p class="lede">32 questions on rules, sounds, pronouns, verbs and connectors. No feedback until the end — this one measures, it doesn't teach. Ten minutes, no dictionary.</p>
+    <div class="gcard" id="testcard"></div>
+  </section>
+
+
+
+  </main>
+</div>
+<script>
+(function(){
+"use strict";
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+/* ---------------- audio ---------------- */
+let ESVOICE = null;
+function pickVoice(){
+  if(!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang || ""));
+  if(!vs.length) return;
+  ESVOICE = vs.find(v => /es-ES/i.test(v.lang) && /(m[oó]nica|helena|sabina|elvira|paulina|google|carmen)/i.test(v.name))
+         || vs.find(v => /es-ES/i.test(v.lang)) || vs[0];
+}
+function speak(t){
+  if(!t || !("speechSynthesis" in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(t).replace(/[¿¡]/g, " ").replace(/\s+/g, " ").trim());
+    u.lang = "es-ES"; u.rate = 0.88;
+    if(ESVOICE) u.voice = ESVOICE;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+pickVoice();
+if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = pickVoice;
+
+/* ---------------- theme ---------------- */
+(function(){
+  const root = document.documentElement, btn = $("#themeBtn");
+  let saved = null;
+  try{ saved = localStorage.getItem("esTheme"); }catch(e){}
+  if(saved) root.dataset.theme = saved;
+  btn.addEventListener("click", function(){
+    const cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = cur === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try{ localStorage.setItem("esTheme", next); }catch(e){}
+  });
+})();
+
+/* ---------------- progress ---------------- */
+const CHAPTERS = ["ch1","ch2","ch3","ch4","ch5","ch6","ch7"];
+const GAMES = ["g1","g2","g3","g4","g5","test"];
+const S = { ch:{}, best:{} };
+try{
+  const raw = JSON.parse(localStorage.getItem("esProg1") || "null");
+  if(raw && raw.ch) { S.ch = raw.ch || {}; S.best = raw.best || {}; }
+}catch(e){}
+function save(){ try{ localStorage.setItem("esProg1", JSON.stringify(S)); }catch(e){} }
+function gamePassed(id){
+  const b = S.best[id];
+  return !!(b && b.n && (b.t / b.n) >= 0.7);
+}
+function paint(){
+  const done = CHAPTERS.filter(id => S.ch[id]).length + GAMES.filter(gamePassed).length;
+  const total = 13;
+  $("#xplabel").textContent = done + " / " + total;
+  $("#xpbar").style.width = (done / total * 100) + "%";
+  $$(".rail a").forEach(a => {
+    const id = a.dataset.go;
+    const ok = CHAPTERS.indexOf(id) > -1 ? !!S.ch[id] : gamePassed(id);
+    a.classList.toggle("done", ok);
+  });
+}
+function recordBest(id, t, n){
+  const prev = S.best[id];
+  if(!prev || (t / n) > (prev.t / prev.n)) S.best[id] = { t: t, n: n };
+  save(); paint();
+}
+
+/* ---------------- navigation ---------------- */
+const LABELS = {
+  home:"Empieza aquí", ch1:"Cómo funciona", ch2:"Pronombres", ch3:"Los 8 verbos",
+  ch4:"Conectores", ch5:"Palabras clave", ch6:"Hablar con un desconocido", ch7:"La chuleta",
+  g1:"Construye la frase", g2:"Conectores", g3:"Verbos", g4:"Tarjetas", g5:"El desconocido", test:"Examen 1–4"
+};
+const started = {};
+function go(id){
+  if(!LABELS[id]) id = "home";
+  $$(".chapter").forEach(s => s.classList.toggle("on", s.id === id));
+  $$(".rail a").forEach(a => a.classList.toggle("on", a.dataset.go === id));
+  $("#crumb").textContent = LABELS[id];
+  try{ history.replaceState(null, "", "#" + id); }catch(e){ location.hash = id; }
+  window.scrollTo(0, 0);
+  const onRail = $(".rail a.on");
+  if(onRail && onRail.scrollIntoView){
+    try{ onRail.scrollIntoView({ block:"nearest", inline:"center", behavior:"auto" }); }catch(e){}
+    window.scrollTo(0, 0);
+  }
+  if(MOUNTERS[id] && !started[id]){ started[id] = 1; MOUNTERS[id](); }
+  paint();
+}
+document.addEventListener("click", function(e){
+  const say = e.target.closest("[data-say]");
+  if(say){ speak(say.dataset.say); }
+  const nav = e.target.closest("[data-go],[data-next-lesson]");
+  if(nav){
+    e.preventDefault();
+    go(nav.dataset.go || nav.dataset.nextLesson);
+  }
+});
+
+/* mark chapter read after real scrolling */
+let lastScroll = 0;
+window.addEventListener("scroll", function(){
+  const now = Date.now();
+  if(now - lastScroll < 500) return;
+  lastScroll = now;
+  const cur = $(".chapter.on");
+  if(!cur || CHAPTERS.indexOf(cur.id) < 0) return;
+  if(window.scrollY > 650 && !S.ch[cur.id]){ S.ch[cur.id] = 1; save(); paint(); }
+}, { passive:true });
+
+/* ---------------- helpers ---------------- */
+function shuffle(a){
+  const x = a.slice();
+  for(let i = x.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = x[i]; x[i] = x[j]; x[j] = t;
+  }
+  return x;
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function bar(i, n, score){
+  const pct = n ? (i / n * 100) : 0;
+  return '<div class="gtop"><span>' + (i + 1) + " / " + n + '</span><span class="bar"><i style="width:' +
+         pct + '%"></i></span><span>' + score + " pts</span></div>";
+}
+function verdict(t, n){
+  const p = t / n;
+  if(p === 1) return "Sin errores. Eso ya está aprendido — vuelve mañana para comprobar que sigue ahí.";
+  if(p >= 0.8) return "Muy bien. Repasa solo las que fallaste: releer lo que ya sabes es tiempo perdido.";
+  if(p >= 0.5) return "Vas bien, pero demasiado rápido. Vuelve al capítulo correspondiente y repite mañana.";
+  return "Todavía no. Lee el capítulo en voz alta una vez más y vuelve — no es memoria, es familiaridad.";
+}
+function endCard(cardId, score, n, againId, nextId, label){
+  recordBest(againId, score, n);
+  $("#" + cardId).innerHTML =
+    '<div class="gtop"><span>Resultado</span><span class="bar"><i style="width:100%"></i></span></div>' +
+    '<div class="big">' + score + " / " + n + "</div>" +
+    '<p class="small" style="margin-top:6px">' + verdict(score, n) + "</p>" +
+    '<div class="btnrow"><button class="btn" id="' + againId + '-again">Otra vez</button>' +
+    '<button class="btn ghost" data-go="' + nextId + '">' + label + " →</button></div>";
+}
+
+/* ============================================================
+   JUEGO 1 — sentence builder
+   ============================================================ */
+const G1 = {
+  i: 0, score: 0, picked: [], bank: [], locked: false,
+  data: [
+    { en: "I want a coffee with milk, please.",
+      t: ["Quiero","un","café","con","leche,","por","favor."],
+      note: "<b>por favor</b> goes at the end, and <b>café con leche</b> is one fixed chunk — not 'coffee with milk' word by word." },
+    { en: "I have to go home now.",
+      t: ["Tengo","que","ir","a","casa","ahora."],
+      note: "<b>tener que + infinitive</b> is the whole 'have to' construction. No conjugation of the second verb." },
+    { en: "Where is the station?",
+      t: ["¿Dónde","está","la","estación?"],
+      note: "Location of a place takes <b>estar</b>. <b>¿Dónde está…?</b> is the single most useful question in a new city." },
+    { en: "I'm learning Spanish because I live here.",
+      t: ["Estoy","aprendiendo","español","porque","vivo","aquí."],
+      note: "<b>estar + -ando</b> is the ongoing present: <em>estoy aprendiendo</em>. And <b>porque</b> never carries a written accent — <em>porqué</em> with one means 'why?'." },
+    { en: "Can you speak more slowly, please?",
+      t: ["¿Puedes","hablar","más","despacio,","por","favor?"],
+      note: "<b>poder + infinitive</b> is how you ask anyone to do anything. <b>despacio</b> = slowly (adverb, never changes)." },
+    { en: "My name is Pavel and I'm from Romania.",
+      t: ["Me","llamo","Pavel","y","soy","de","Rumanía."],
+      note: "Literally 'I call myself'. Origin always uses <b>ser</b> + <b>de</b>." },
+    { en: "I don't understand, but I want to learn.",
+      t: ["No","entiendo,","pero","quiero","aprender."],
+      note: "The comma tile belongs after <em>entiendo</em>. Punctuation travels with the word before it in Spanish too." },
+    { en: "There is a pharmacy near here.",
+      t: ["Hay","una","farmacia","cerca","de","aquí."],
+      note: "<b>hay</b> = there is / there are, one form for both. <b>cerca de aquí</b> = near here." },
+    { en: "I'd like the bill, please.",
+      t: ["Quiero","la","cuenta,","por","favor."],
+      note: "<b>la cuenta</b> is the bill. In a bar you can also just say <em>la cuenta, cuando puedas</em>." },
+    { en: "We're going to eat at nine.",
+      t: ["Vamos","a","comer","a","las","nueve."],
+      note: "<b>ir a + infinitive</b> is the everyday future. Note the second <b>a</b> — 'at' nine." },
+    { en: "She's tired because she works a lot.",
+      t: ["Ella","está","cansada","porque","trabaja","mucho."],
+      note: "Tired is a state, so <b>estar</b>. The <em>ella</em> is optional but useful here for contrast." },
+    { en: "What do you recommend? I like everything.",
+      t: ["¿Qué","me","recomiendas?","Me","gusta","todo."],
+      note: "<b>me</b> before the verb: 'what do you recommend <em>to me</em>'. <b>me gusta</b> works backwards — 'everything pleases me'." }
+  ],
+  mount(){ this.i = 0; this.score = 0; this.ask(); },
+  ask(){
+    const q = this.data[this.i];
+    this.picked = []; this.locked = false;
+    this.bank = shuffle(q.t).map(w => ({ w: w, used: false }));
+    $("#g1card").innerHTML =
+      bar(this.i, this.data.length, this.score) +
+      '<p class="prompt">' + esc(q.en) + "<small>Tap the words in order</small></p>" +
+      '<div class="slots empty" id="g1slots"></div><div class="bank" id="g1bank"></div>' +
+      '<div class="btnrow" style="margin-top:12px"><button class="btn" id="g1check" disabled>Comprobar</button>' +
+      '<button class="btn ghost" id="g1skip">Ver la respuesta</button></div>' +
+      '<div class="fb" id="g1fb"></div>';
+    this.paint();
+    $("#g1check").onclick = () => this.check(false);
+    $("#g1skip").onclick = () => this.check(true);
+  },
+  paint(){
+    const slots = $("#g1slots"), bank = $("#g1bank");
+    slots.classList.toggle("empty", this.picked.length === 0);
+    slots.innerHTML = this.picked.map(k =>
+      '<button class="tile in-slot" data-slot="' + k + '">' + esc(this.bank[k].w) + "</button>").join("");
+    bank.innerHTML = this.bank.map((b, k) =>
+      b.used ? "" : '<button class="tile" data-bank="' + k + '">' + esc(b.w) + "</button>").join("");
+    $("#g1check").disabled = this.picked.length === 0;
+    $$("[data-bank]", bank).forEach(btn => btn.onclick = () => {
+      this.bank[+btn.dataset.bank].used = true;
+      this.picked.push(+btn.dataset.bank);
+      this.paint();
+    });
+    $$("[data-slot]", slots).forEach(btn => btn.onclick = () => {
+      const k = +btn.dataset.slot;
+      this.bank[k].used = false;
+      this.picked.splice(this.picked.indexOf(k), 1);
+      this.paint();
+    });
+  },
+  check(skip){
+    if(this.locked) return;
+    this.locked = true;
+    const q = this.data[this.i];
+    const attempt = this.picked.map(k => this.bank[k].w).join(" ");
+    const answer = q.t.join(" ");
+    const ok = !skip && attempt === answer;
+    if(ok) this.score++;
+    this.picked = []; this.paint();
+    $$("#g1bank .tile").forEach(b => b.disabled = true);
+    const fb = $("#g1fb");
+    fb.className = "fb show " + (ok ? "good" : "bad");
+    fb.innerHTML =
+      "<div>" + (ok ? "¡Eso es!" : "Se dice:") + " <b>" + esc(answer) + "</b></div>" +
+      '<div class="small" style="margin-top:6px">' + (q.note || "") + "</div>" +
+      '<div class="btnrow" style="margin-top:12px"><button class="btn" id="g1next">' +
+      (this.i + 1 < this.data.length ? "Siguiente" : "Ver resultado") + " →</button></div>";
+    speak(answer);
+    $("#g1next").onclick = () => {
+      this.i++;
+      if(this.i < this.data.length) this.ask();
+      else { endCard("g1card", this.score, this.data.length, "g1", "g2", "Siguiente juego"); this.wire(); }
+    };
+    $("#g1next").focus();
+  },
+  wire(){
+    $("#g1-again").onclick = () => { this.mount(); };
+  }
+};
+
+/* ============================================================
+   JUEGO 2 — connectors
+   ============================================================ */
+const G2 = {
+  i: 0, score: 0, locked: false,
+  data: [
+    { s: "Quiero agua, ___ tengo mucha sed.", o: ["pero","porque","aunque","además"], a: 1,
+      why: "<b>porque</b> gives the reason. <em>además</em> would add a second idea, not explain the first." },
+    { s: "Es caro, ___ es muy bueno.", o: ["porque","aunque","pero","tampoco"], a: 2,
+      why: "<b>pero</b> contrasts two facts of equal weight. <em>aunque</em> would concede — 'even though it's good'." },
+    { s: "No he comido nada. ___ tengo hambre.", o: ["Aunque","Por eso","Tampoco","Además"], a: 1,
+      why: "<b>Por eso</b> = that's why. The second sentence is a consequence of the first." },
+    { s: "—Yo no voy a la fiesta. —Yo ___.", o: ["también","tampoco","tampoco no","ni"], a: 1,
+      why: "<b>tampoco</b> is the negative of <em>también</em>. One word only — Spanish hates the double negative here." },
+    { s: "Primero compro el billete, ___ busco el andén.", o: ["porque","después","aunque","tampoco"], a: 1,
+      why: "<b>después</b> (or <em>luego</em>) sequences two actions. <em>primero… después</em> is a pair worth owning." },
+    { s: "___ llueve, vamos a la playa.", o: ["Porque","Entonces","Aunque","También"], a: 2,
+      why: "<b>Aunque</b> = although. The rain is conceded, the plan survives." },
+    { s: "___ estudias un poco cada día, aprendes.", o: ["Aunque","Si","Porque","Y"], a: 1,
+      why: "<b>Si</b> = if. And no subjunctive needed: <em>si estudias</em> is enough for a real condition." },
+    { s: "No hablo español muy bien, ___ me defiendo.", o: ["porque","pero","sino","y"], a: 1,
+      why: "<b>pero</b>. <em>sino</em> exists but needs a negated first half: <em>no es español, sino argentino</em>." },
+    { s: "Hablo inglés ___ un poco de francés.", o: ["aunque","o","y","pero"], a: 2,
+      why: "<b>y</b> joins two things you do. Before an 'i' sound it becomes <em>e</em>: <em>padre e hijo</em>." },
+    { s: "Me gusta el piso, ___ es muy ruidoso.", o: ["porque","aunque","por eso","tampoco"], a: 1,
+      why: "<b>aunque</b> concedes a drawback without cancelling the opinion — exactly the nuance beginners miss." }
+  ],
+  mount(){ this.i = 0; this.score = 0; this.ask(); },
+  ask(){
+    const q = this.data[this.i];
+    this.locked = false;
+    $("#g2card").innerHTML =
+      bar(this.i, this.data.length, this.score) +
+      '<p class="prompt">' + esc(q.s).replace("___", '<span class="gap"></span>') +
+      "<small>Elige el conector</small></p>" +
+      '<div class="opts">' + q.o.map((o, k) =>
+        '<button class="opt" data-o="' + k + '"><span class="k">' + "ABCD"[k] + "</span>" + esc(o) + "</button>").join("") +
+      "</div>" + '<div class="fb" id="g2fb"></div>';
+    $$("#g2card .opt").forEach(btn => btn.onclick = () => this.answer(+btn.dataset.o));
+  },
+  answer(k){
+    if(this.locked) return;
+    this.locked = true;
+    const q = this.data[this.i];
+    const ok = k === q.a;
+    if(ok) this.score++;
+    $$("#g2card .opt").forEach((btn, idx) => {
+      btn.disabled = true;
+      if(idx === q.a) btn.classList.add("ok");
+      else if(idx === k) btn.classList.add("no");
+    });
+    const fb = $("#g2fb");
+    fb.className = "fb show " + (ok ? "good" : "bad");
+    fb.innerHTML = "<div>" + (ok ? "Correcto." : "Era <b>" + esc(q.o[q.a]) + "</b>.") + "</div>" +
+      '<div class="small" style="margin-top:6px">' + q.why + "</div>" +
+      '<div class="btnrow" style="margin-top:12px"><button class="btn" id="g2next">' +
+      (this.i + 1 < this.data.length ? "Siguiente" : "Ver resultado") + " →</button></div>";
+    const full = q.s.replace("___", q.o[q.a]);
+    speak(full);
+    $("#g2next").onclick = () => {
+      this.i++;
+      if(this.i < this.data.length) this.ask();
+      else { endCard("g2card", this.score, this.data.length, "g2", "g3", "Siguiente juego"); $("#g2-again").onclick = () => this.mount(); }
+    };
+    $("#g2next").focus();
+  }
+};
+
+/* ============================================================
+   JUEGO 3 — conjugation
+   ============================================================ */
+const G3 = {
+  i: 0, score: 0, locked: false,
+  data: [
+    { s:"___ de Rumanía.", who:"yo", inf:"ser", en:"I'm from Romania.", a:"soy" },
+    { s:"¿___ un momento?", who:"tú", inf:"tener", en:"Have you got a moment?", a:"tienes" },
+    { s:"¿Dónde ___ el baño?", who:"él", inf:"estar", en:"Where is the toilet?", a:"está" },
+    { s:"___ al centro ahora.", who:"nosotros", inf:"ir", en:"We're going into the centre now.", a:"vamos" },
+    { s:"___ la comida en casa.", who:"yo", inf:"hacer", en:"I make lunch at home.", a:"hago" },
+    { s:"No ___ ir, lo siento.", who:"yo", inf:"poder", en:"I can't go, I'm sorry.", a:"puedo" },
+    { s:"Ellos ___ un café.", who:"ellos", inf:"querer", en:"They want a coffee.", a:"quieren" },
+    { s:"___ veintiocho años.", who:"yo", inf:"tener", en:"I'm 28 years old.", a:"tengo" },
+    { s:"¿___ inglés?", who:"vosotros", inf:"hablar", en:"Do you all speak English?", a:"habláis" },
+    { s:"Nosotros ___ en Madrid.", who:"nosotros", inf:"vivir", en:"We live in Madrid.", a:"vivimos" },
+    { s:"___ a llamarte luego.", who:"yo", inf:"ir", en:"I'll call you later.", a:"voy" },
+    { s:"Yo no ___ la respuesta.", who:"yo", inf:"saber", en:"I don't know the answer.", a:"sé" },
+    { s:"¿De dónde ___ usted?", who:"usted", inf:"ser", en:"Where are you from?", a:"es" },
+    { s:"Ellos ___ cansados.", who:"ellos", inf:"estar", en:"They're tired.", a:"están" }
+  ],
+  mount(){ this.i = 0; this.score = 0; this.ask(); },
+  ask(){
+    const q = this.data[this.i];
+    this.locked = false;
+    $("#g3card").innerHTML =
+      bar(this.i, this.data.length, this.score) +
+      '<p class="prompt" style="font-size:21px">' +
+        esc(q.s).replace("___", '<span class="hl">……</span>') +
+        "<small>" + esc(q.who) + " · " + esc(q.inf) + " · " + esc(q.en) + "</small></p>" +
+      '<input type="text" id="g3in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="escribe la forma">' +
+      '<div class="btnrow" style="margin-top:12px"><button class="btn" id="g3ok">Comprobar</button>' +
+      '<button class="btn ghost" id="g3skip">No lo sé</button></div>' +
+      '<div class="fb" id="g3fb"></div>';
+    const inp = $("#g3in");
+    $("#g3ok").onclick = () => this.check(false);
+    $("#g3skip").onclick = () => this.check(true);
+    inp.addEventListener("keydown", e => {
+      if(e.key === "Enter" && !this.locked) this.check(false);
+    });
+    setTimeout(() => { try{ inp.focus({ preventScroll:true }); }catch(e){} }, 60);
+  },
+  check(skip){
+    if(this.locked) return;
+    this.locked = true;
+    const q = this.data[this.i];
+    const raw = ($("#g3in").value || "").trim().toLowerCase();
+    const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[¿?¡!.,]/g, "").trim();
+    const exact = raw === q.a.toLowerCase();
+    const loose = !skip && norm(raw) === norm(q.a);
+    const ok = exact || loose;
+    if(ok) this.score++;
+    $("#g3in").disabled = true;
+    const fb = $("#g3fb");
+    fb.className = "fb show " + (ok ? "good" : "bad");
+    let msg;
+    if(exact) msg = "Correcto: <b>" + esc(q.a) + "</b>";
+    else if(loose) msg = "Casi: te falta el acento. Es <b>" + esc(q.a) + "</b> — sin acento la palabra cambia de sitio en la frase. Te lo cuento como bien.";
+    else if(skip) msg = "La forma es <b>" + esc(q.a) + "</b>";
+    else msg = "No exactamente. Es <b>" + esc(q.a) + "</b>";
+    fb.innerHTML = "<div>" + msg + "</div>" +
+      '<div class="small" style="margin-top:6px">' + esc(q.who) + " + " + esc(q.inf) +
+      " → <b>" + esc(q.a) + "</b>. " + esc(q.en) + "</div>" +
+      '<div class="btnrow" style="margin-top:12px"><button class="btn" id="g3next">' +
+      (this.i + 1 < this.data.length ? "Siguiente" : "Ver resultado") + " →</button></div>";
+    speak(q.s.replace("___", q.a));
+    $("#g3next").onclick = () => {
+      this.i++;
+      if(this.i < this.data.length) this.ask();
+      else { endCard("g3card", this.score, this.data.length, "g3", "g4", "Siguiente juego"); $("#g3-again").onclick = () => this.mount(); }
+    };
+    $("#g3next").focus();
+  }
+};
+
+/* ============================================================
+   JUEGO 4 — flashcards
+   ============================================================ */
+const G4 = {
+  queue: [], score: 0, total: 0, missed: {}, flipped: false,
+  cards: [
+    { es:"¿Me pones un café con leche?", en:"Could I get a milky coffee?" },
+    { es:"La cuenta, por favor.", en:"The bill, please." },
+    { es:"¿Dónde está la estación?", en:"Where's the station?" },
+    { es:"No he entendido.", en:"I didn't catch that." },
+    { es:"Más despacio, por favor.", en:"Slower, please." },
+    { es:"Estoy aprendiendo español.", en:"I'm learning Spanish." },
+    { es:"Me llamo Pavel, soy de Rumanía.", en:"My name's Pavel, I'm from Romania." },
+    { es:"¿Qué me recomiendas?", en:"What would you recommend?" },
+    { es:"Me tengo que ir.", en:"I have to go." },
+    { es:"¿Cuánto cuesta esto?", en:"How much is this?" },
+    { es:"Vivo aquí desde marzo.", en:"I've lived here since March." },
+    { es:"¿Puedo pagar con tarjeta?", en:"Can I pay by card?" },
+    { es:"Es que no tengo tiempo.", en:"The thing is, I don't have time." },
+    { es:"Me gusta mucho este barrio.", en:"I really like this neighbourhood." },
+    { es:"¿Puedes repetir?", en:"Can you repeat that?" },
+    { es:"Todo recto y luego a la derecha.", en:"Straight on, then right." },
+    { es:"Que tengas un buen día.", en:"Have a good day." },
+    { es:"Me duele la cabeza.", en:"I have a headache." }
+  ],
+  mount(){
+    this.queue = shuffle(this.cards.map((c, i) => i));
+    this.score = 0; this.total = this.cards.length; this.missed = {}; this.flipped = false;
+    this.render();
+  },
+  render(){
+    const card = $("#g4card");
+    if(!this.queue.length){
+      recordBest("g4", this.score, this.total);
+      card.innerHTML =
+        '<div class="gtop"><span>Mazo terminado</span><span class="bar"><i style="width:100%"></i></span></div>' +
+        '<div class="big">' + this.score + " / " + this.total + "</div>" +
+        '<p class="small" style="margin-top:6px">' +
+        (this.score === this.total
+          ? "Ninguna se te ha resistido a la primera. Mañana, sin mirar, otra vez."
+          : "Las que has tenido que repetir son tu lista de deberes — estaban marcadas como 'otra vez'.") + "</p>" +
+        '<div class="btnrow"><button class="btn" id="g4-again">Barajar otra vez</button>' +
+        '<button class="btn ghost" data-go="g5">Siguiente juego →</button></div>';
+      $("#g4-again").onclick = () => this.mount();
+      return;
+    }
+    const idx = this.queue[0];
+    const c = this.cards[idx];
+    const done = this.total - this.queue.length;
+    card.innerHTML =
+      '<div class="gtop"><span>' + this.queue.length + " restantes</span>" +
+      '<span class="bar"><i style="width:' + (done / this.total * 100) + '%"></i></span>' +
+      "<span>" + this.score + " a la primera</span></div>" +
+      '<div class="fc-stage"><div class="fc" id="g4fc" tabindex="0" role="button" aria-label="Voltear tarjeta">' +
+        '<div class="face front"><span class="hintline">español · toca para girar</span>' +
+        '<span class="es">' + esc(c.es) + "</span></div>" +
+        '<div class="face back"><span class="hintline">english</span>' +
+        '<span class="en">' + esc(c.en) + "</span></div>" +
+      "</div></div>" +
+      '<div class="btnrow" style="justify-content:center;margin:6px 0 14px">' +
+        '<button class="btn ghost" id="g4say" style="padding:6px 14px;min-height:36px;font-size:13px">▶ Escuchar</button></div>' +
+      '<div class="fc-btns"><button class="btn ghost" id="g4again">Otra vez</button>' +
+      '<button class="btn" id="g4know">Ya lo sé</button></div>';
+    const fc = $("#g4fc");
+    const flip = () => { this.flipped = !this.flipped; fc.classList.toggle("flip", this.flipped); };
+    fc.onclick = flip;
+    fc.onkeydown = e => { if(e.key === " " || e.key === "Enter"){ e.preventDefault(); flip(); } };
+    $("#g4say").onclick = e => { e.stopPropagation(); speak(c.es); };
+    $("#g4again").onclick = () => {
+      this.missed[idx] = 1;
+      this.queue.push(this.queue.shift());
+      this.flipped = false; this.render();
+    };
+    $("#g4know").onclick = () => {
+      if(!this.missed[idx]) this.score++;
+      this.queue.shift();
+      this.flipped = false; this.render();
+    };
+    speak(c.es);
+  }
+};
+
+/* ============================================================
+   JUEGO 5 — dialogue
+   ============================================================ */
+const G5 = {
+  i: 0, score: 0, locked: false,
+  scenes: [
+    { who:"Camarero", es:"Buenas, ¿qué te pongo?",
+      o:[
+        { t:"¿Me pones un café con leche, por favor?", ok:1,
+          why:"Exactly right. <b>¿Me pones…?</b> is how you order at a Spanish bar — literally 'do you put me…'. Add <em>por favor</em> and you sound local." },
+        { t:"Quiero un café.", ok:0,
+          why:"Understandable, but blunt — <em>quiero</em> without softening sounds like a demand, and <em>un café</em> alone gets you a small black coffee, not what you probably wanted." },
+        { t:"¿Tienes café con leche?", ok:0,
+          why:"This asks whether they <em>have</em> it, not for one. A waiter will answer 'sí' and then wait for you. Use <em>¿me pones…?</em>" }
+      ]},
+    { who:"Camarero", es:"Marchando. ¿Algo más?",
+      o:[
+        { t:"Nada más, gracias.", ok:1,
+          why:"<b>Nada más</b> = that's all. Spanish softens every refusal with a word or two; a bare <em>no</em> sounds abrupt." },
+        { t:"No.", ok:0,
+          why:"Grammatically fine, socially cold. <em>No, gracias</em> or <em>nada más, gracias</em>." },
+        { t:"Sí, nada.", ok:0,
+          why:"Contradicts itself — 'yes, nothing'. This is the kind of sentence that comes from translating word by word." }
+      ]},
+    { who:"Tú", es:"Estás perdido y ves a una mujer de unos cuarenta años.",
+      o:[
+        { t:"Perdona, ¿me puedes ayudar? Busco la estación.", ok:1,
+          why:"Greeting-style opener + reason + what you need. <b>Perdona</b> to a stranger is perfect in Spain, even with <em>tú</em>." },
+        { t:"¡Oye! ¿Dónde está la estación?", ok:0,
+          why:"<b>Oye</b> is for friends. To a stranger it's rude, and starting with a bare question reads as a demand." },
+        { t:"Disculpa, ¿hablas inglés?", ok:0,
+          why:"Polite — and sometimes necessary. But you've given up before trying, and you lose the practice. Start in Spanish; you can always switch after." }
+      ]},
+    { who:"Ella", es:"Pues mira, sigues todo recto y luego giras a la derecha. Pero está un poco lejos, ¿eh?",
+      o:[
+        { t:"Perdona, más despacio, por favor. Estoy aprendiendo.", ok:1,
+          why:"The repair kit, used well: apologise, ask for slower, explain why. People slow down and stay in Spanish with you." },
+        { t:"¿Cómo?", ok:0,
+          why:"Works and is very common — but on its own it can sound like 'what?!' in disbelief. Add <em>perdona</em> and <em>por favor</em>." },
+        { t:"No entiendo nada.", ok:0,
+          why:"True, probably — but <em>nada</em> sounds despairing. <b>No he entendido</b> is what you actually want: 'I didn't catch that'." }
+      ]},
+    { who:"Ella", es:"Ah, vale, tranquilo. ¿Y de dónde eres?",
+      o:[
+        { t:"Soy de Rumanía. Llevo seis meses aquí, en el centro.", ok:1,
+          why:"Answers the question <em>and</em> hands back two details she can pick up. That's how a conversation continues." },
+        { t:"Rumanía.", ok:0,
+          why:"Accurate, and a dead end. One word puts the whole burden on her." },
+        { t:"¿Por qué?", ok:0,
+          why:"Turns a friendly question into an interrogation. <em>¿Por qué?</em> is a real question, not a conversational shrug." }
+      ]},
+    { who:"Ella", es:"¡Qué bien! ¿Y qué tal se te da el español?",
+      o:[
+        { t:"Poco a poco. Entiendo bastante, pero hablar me cuesta.", ok:1,
+          why:"Honest, modest, and it teaches her how to talk to you. <b>Poco a poco</b> is the phrase you'll use for years." },
+        { t:"Mal.", ok:0,
+          why:"Honest but closed. She can only say 'oh'. Give her something to work with." },
+        { t:"Sí, sí.", ok:0,
+          why:"Doesn't answer the question, and <em>sí, sí</em> often reads as 'yeah, yeah, whatever'." }
+      ]},
+    { who:"Tú", es:"Te tienes que ir, pero has tenido una buena conversación.",
+      o:[
+        { t:"Bueno, me tengo que ir. ¡Muchas gracias, muy amable! Hasta luego.", ok:1,
+          why:"Reason + thanks + closing. In Spain, leaving without a proper goodbye reads as cold — always close explicitly." },
+        { t:"Adiós.", ok:0,
+          why:"Abrupt after a good exchange. One word of reason and one of thanks turns it into a warm exit." },
+        { t:"(Te vas sin decir nada)", ok:0,
+          why:"Not an option here. Walking away mid-conversation is genuinely rude — say <em>me tengo que ir</em> first." }
+      ]}
+  ],
+  mount(){ this.i = 0; this.score = 0; this.ask(); },
+  ask(){
+    const sc = this.scenes[this.i];
+    this.locked = false;
+    $("#g5card").innerHTML =
+      bar(this.i, this.scenes.length, this.score) +
+      '<div class="note" style="margin-top:0"><span class="tag">' + esc(sc.who) + "</span>" +
+      '<p class="es" data-say="' + esc(sc.es) + '" style="font-size:19px;margin:0">' + esc(sc.es) + "</p></div>" +
+      '<div class="opts">' + sc.o.map((o, k) =>
+        '<button class="opt" data-o="' + k + '"><span class="k">' + (k + 1) + "</span>" + esc(o.t) + "</button>").join("") +
+      "</div>" + '<div class="fb" id="g5fb"></div>';
+    $$("#g5card .opt").forEach(btn => btn.onclick = () => this.answer(+btn.dataset.o));
+  },
+  answer(k){
+    if(this.locked) return;
+    this.locked = true;
+    const sc = this.scenes[this.i];
+    const ok = !!sc.o[k].ok;
+    if(ok) this.score++;
+    $$("#g5card .opt").forEach((btn, idx) => {
+      btn.disabled = true;
+      if(sc.o[idx].ok) btn.classList.add("ok");
+      else if(idx === k) btn.classList.add("no");
+    });
+    const fb = $("#g5fb");
+    fb.className = "fb show " + (ok ? "good" : "bad");
+    fb.innerHTML = "<div><b>" + esc(sc.o[k].t) + "</b></div>" +
+      '<div class="small" style="margin-top:6px">' + sc.o[k].why + "</div>" +
+      '<div class="btnrow" style="margin-top:12px"><button class="btn" id="g5next">' +
+      (this.i + 1 < this.scenes.length ? "Siguiente" : "Ver resultado") + " →</button></div>";
+    $("#g5next").onclick = () => {
+      this.i++;
+      if(this.i < this.scenes.length) this.ask();
+      else {
+        endCard("g5card", this.score, this.scenes.length, "g5", "ch7", "La chuleta");
+        $("#g5-again").onclick = () => this.mount();
+        $("#g5card").scrollIntoView({ behavior:"smooth", block:"start" });
+      }
+    };
+    $("#g5next").focus();
+  }
+};
+
+/* ============================================================
+   EXAMEN — capítulos 1–4
+   ============================================================ */
+const T = {
+  i: 0, answers: [], sel: null, items: [], last: null,
+  secs: [
+    { name: "1 · Cómo funciona", ch: "ch1", items: [
+      { t:"mc", q:"Which one is correct?", o:["una grande casa","una casa grande","una casa gran","gran casa una"], a:1,
+        why:"Adjectives follow the noun: <b>una casa grande</b>. <em>Gran</em> exists, but it goes before and means 'great', as in <em>un gran hombre</em>." },
+      { t:"mc", q:"How do you say 'I'm 30 years old'?", o:["Soy 30 años.","Estoy 30 años.","Tengo 30 años.","Hay 30 años."], a:2,
+        why:"Age uses <b>tener</b> — literally 'I have 30 years'. <em>Soy 30 años</em> is the classic beginner error." },
+      { t:"mc", q:"In Spain, the <i>c</i> in <i>cerveza</i> sounds like…", o:["the 's' in sun","the 'k' in kilo","the 'th' in think","the 'ch' in church"], a:2,
+        why:"Castilian <b>ce / ci / z</b> = 'th'. In Andalusia, the Canaries and Latin America it's a plain 's'. Both are correct." },
+      { t:"mc", q:"Which letter is silent in <i>hablar</i>?", o:["h","b","l","r"], a:0,
+        why:"<b>H</b> is always silent: <em>hola, hora, hablar, hospital</em>." },
+      { t:"mc", q:"Which noun is feminine?", o:["el pan","el problema","la estación","el café"], a:2,
+        why:"<b>-ción</b> words are always feminine. <em>El problema</em> is the famous trap in the other direction — a masculine word ending in <em>-ma</em>." },
+      { t:"mc", q:"'I don't understand' — where does <i>no</i> go?", o:["At the end: Entiendo no.","Before the subject: No yo entiendo.","Right before the verb: No entiendo.","You need a helper: No hago entender."], a:2,
+        why:"Spanish has no 'do'. <b>No</b> + verb, nothing else. <em>No entiendo / No hablo / No tengo</em>." }
+    ]},
+    { name: "2 · Pronombres", ch: "ch2", items: [
+      { t:"mc", q:"You're asking a man in his seventies for directions. Which form?", o:["tú","usted","vosotros","vos"], a:1,
+        why:"<b>Usted</b> for the elderly, officials, and anyone who uses it with you first. With strangers under 50 in Spain, <em>tú</em> is normal." },
+      { t:"mc", q:"'My name is Pavel' → ___ llamo Pavel.", o:["Me","Te","Se","Le"], a:0,
+        why:"<b>Llamarse</b> is reflexive: <em>me llamo, te llamas, se llama</em>." },
+      { t:"mc", q:"'Can you help us?'", o:["¿Os puedes ayudar?","¿Nos puedes ayudar?","¿Les puedes ayudar?","¿Te puedes ayudar?"], a:1,
+        why:"'Us' as the object is <b>nos</b>. <em>Os</em> is 'you all', <em>les</em> is 'to them'." },
+      { t:"mc", q:"'I'm telling you' — said to a friend", o:["Lo te digo.","Te lo digo.","Te le digo.","Le lo digo."], a:1,
+        why:"Indirect before direct: <b>te lo</b>. Never <em>lo te</em>." },
+      { t:"mc", q:"'I'll tell him' → ___ lo digo.", o:["Le","Lo","Se","Me"], a:2,
+        why:"<b>Le</b> becomes <b>se</b> in front of <em>lo / la / los / las</em>: <em>se lo digo</em>." },
+      { t:"mc", q:"'our house' → ___ casa.", o:["nuestra","nuestro","nuestras","nuestros"], a:0,
+        why:"<em>Casa</em> is feminine singular → <b>nuestra</b>. The possessive agrees with the thing owned, not the owner." },
+      { t:"mc", q:"In Spain, <i>vosotros</i> means…", o:["you (formal, one person)","you all, informal","they","we"], a:1,
+        why:"<em>Vosotros</em> is the informal plural — Spain only. The formal plural is <em>ustedes</em>, which is also the everyday form in Latin America." },
+      { t:"mc", q:"'Do you like wine?' → ¿___ gusta el vino?", o:["Tú","Tu","Te","Ti"], a:2,
+        why:"<b>Gustar</b> takes an indirect pronoun: <em>me / te / le</em>. <em>Tú</em> is the subject form and <em>tu</em> means 'your'." }
+    ]},
+    { name: "3 · Los 8 verbos", ch: "ch3", items: [
+      { t:"type", q:"___ de Rumanía.", who:"yo", inf:"ser", en:"I'm from Romania.", a:"soy",
+        why:"<em>ser</em> → <b>soy</b>. The only <em>-oy</em> form in the whole present tense." },
+      { t:"type", q:"¿___ un momento?", who:"tú", inf:"tener", en:"Have you got a moment?", a:"tienes",
+        why:"<em>tener</em> is a stem-changer: t<b>ie</b>nes. The <em>tú</em> form always ends in <b>-es</b>." },
+      { t:"type", q:"___ al centro ahora.", who:"nosotros", inf:"ir", en:"We're going into the centre now.", a:"vamos",
+        why:"<em>ir</em> → <b>vamos</b>. Irregular, short, and everywhere." },
+      { t:"type", q:"¿___ inglés?", who:"vosotros", inf:"hablar", en:"Do you all speak English?", a:"habláis",
+        why:"<em>hablar</em> → habl<b>áis</b>. The written accent is what separates it from <em>hablamos</em>." },
+      { t:"type", q:"Ellos ___ cansados.", who:"ellos", inf:"estar", en:"They're tired.", a:"están",
+        why:"<em>estar</em> → est<b>án</b>, with the accent on the <em>a</em>." },
+      { t:"type", q:"___ la comida en casa.", who:"yo", inf:"hacer", en:"I make lunch at home.", a:"hago",
+        why:"<em>hacer</em> → <b>hago</b>. The <em>yo</em> form of <em>hacer</em>, <em>poner</em>, <em>salir</em> and <em>traer</em> all add a <b>g</b>." },
+      { t:"mc", q:"María ___ profesora.", o:["es","está","hay","son"], a:0,
+        why:"A profession is identity → <b>ser</b>. <em>Está profesora</em> makes no sense; <em>está</em> is for states and places." },
+      { t:"mc", q:"El baño ___ al fondo a la derecha.", o:["está","es","hay","son"], a:0,
+        why:"Locating a known place → <b>estar</b>. <em>Hay</em> would present a new thing ('there's a bathroom') instead of saying where it is." },
+      { t:"mc", q:"'There are two bathrooms' → ___ dos baños.", o:["Están","Son","Hay","Tienen"], a:2,
+        why:"<b>Hay</b> covers 'there is' and 'there are'. It never changes form." },
+      { t:"mc", q:"Me ___ las tapas.", o:["gustan","gusta","gusto","gustas"], a:0,
+        why:"The subject is <em>las tapas</em>, plural → <b>gustan</b>. <em>Me gusta</em> for one thing or for a verb." }
+    ]},
+    { name: "4 · Conectores", ch: "ch4", items: [
+      { t:"mc", q:"No voy ___ estoy cansado.", o:["pero","porque","aunque","además"], a:1,
+        why:"The second half is the reason → <b>porque</b>." },
+      { t:"mc", q:"Es caro, ___ me lo compro.", o:["porque","pero","si","tampoco"], a:1,
+        why:"Two facts of equal weight, one against the other → <b>pero</b>. <em>Aunque</em> would also be grammatical but claims 'even though'." },
+      { t:"mc", q:"—Yo no fumo. —Yo ___.", o:["también","tampoco no","tampoco","ni"], a:2,
+        why:"<b>Tampoco</b> is the negative of <em>también</em>. One word, no double negative." },
+      { t:"mc", q:"___ llueve, salimos igual.", o:["Aunque","Porque","Si","También"], a:0,
+        why:"Concession → <b>aunque</b>, 'even though'. The rain is admitted and the plan survives." },
+      { t:"mc", q:"___ estudias un poco cada día, apruebas.", o:["Aunque","Si","Porque","Y"], a:1,
+        why:"A real condition → <b>si</b> + present indicative. No subjunctive needed here." },
+      { t:"mc", q:"Padre ___ hijo.", o:["y","e","o","u"], a:1,
+        why:"<b>Y</b> becomes <b>e</b> before an 'i' sound. The mirror rule: <em>o</em> becomes <em>u</em> before 'o' or 'ho'." },
+      { t:"mc", q:"Estoy cansado, ___ me voy a casa.", o:["aunque","por eso","además","tampoco"], a:1,
+        why:"The second part is a consequence → <b>por eso</b>, 'that's why'." },
+      { t:"mc", q:"Primero el café, ___ el trabajo.", o:["después","porque","aunque","tampoco"], a:0,
+        why:"Sequence → <b>después</b> (or <em>luego</em>). <em>Primero… después…</em> is a pair worth owning." }
+    ]}
+  ],
+  build(){
+    const arr = [];
+    this.secs.forEach((s, si) => s.items.forEach(it => {
+      const o = Object.assign({}, it);
+      o.sec = si;
+      if(o.t === "mc"){
+        const correct = it.o[it.a];
+        const opts = shuffle(it.o);
+        o.o = opts;
+        o.a = opts.indexOf(correct);
+      }
+      arr.push(o);
+    }));
+    return arr;
+  },
+  mount(subset){
+    this.items = (subset && subset.length) ? subset.map(x => Object.assign({}, x)) : this.build();
+    this.i = 0;
+    this.answers = new Array(this.items.length).fill(null);
+    this.sel = null; this.last = null;
+    this.ask();
+  },
+  ask(){
+    const it = this.items[this.i], n = this.items.length, sec = this.secs[it.sec];
+    this.sel = (it.t === "mc" && typeof this.answers[this.i] === "number") ? this.answers[this.i] : null;
+    const prev = this.answers[this.i];
+    let body;
+    if(it.t === "mc"){
+      body = '<div class="opts">' + it.o.map((o, k) =>
+        '<button class="opt' + (this.sel === k ? " sel" : "") + '" data-o="' + k + '"><span class="k">' +
+        "ABCD"[k] + "</span>" + esc(o) + "</button>").join("") + "</div>";
+    } else {
+      body = '<p class="prompt" style="font-size:21px;margin-top:2px">' + esc(it.q).replace("___", '<span class="gap"></span>') +
+        "<small>" + esc(it.who) + " · " + esc(it.inf) + " · " + esc(it.en) + "</small></p>" +
+        '<input type="text" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="escribe la forma" value="' +
+        esc(typeof prev === "string" ? prev : "") + '">';
+    }
+    const head = it.q && it.t === "mc" ? '<p class="prompt">' + it.q + "</p>" : "";
+
+    $("#testcard").innerHTML =
+      '<div class="gtop"><span>' + (this.i + 1) + " / " + n + '</span><span class="bar"><i style="width:' +
+        (this.i / n * 100) + '%"></i></span><span>' + (it.t === "mc" ? "opción múltiple" : "escribe") + "</span></div>" +
+      '<p class="qmeta">' + esc(sec.name) + "</p>" + head + body +
+      '<div class="btnrow" style="margin-top:20px">' +
+        (this.i > 0 ? '<button class="btn ghost" id="tprev">Atrás</button>' : "") +
+        '<button class="btn" id="tnext">' + (this.i === n - 1 ? "Terminar" : "Siguiente") + "</button>" +
+        '<span class="small" style="margin-left:auto">Sin pistas hasta el final.</span>' +
+      "</div>";
+
+    if(it.t === "mc"){
+      $$("#testcard .opt").forEach(b => b.onclick = () => {
+        this.sel = +b.dataset.o;
+        $$("#testcard .opt").forEach(x => x.classList.toggle("sel", x === b));
+        this.sync();
+      });
+    } else {
+      const inp = $("#tin");
+      inp.oninput = () => this.sync();
+      inp.onkeydown = e => { if(e.key === "Enter" && !$("#tnext").disabled) this.next(); };
+      setTimeout(() => { try{ inp.focus({ preventScroll:true }); }catch(e){} }, 50);
+    }
+    if($("#tprev")) $("#tprev").onclick = () => this.prev();
+    $("#tnext").onclick = () => this.next();
+    this.sync();
+  },
+  sync(){
+    const it = this.items[this.i];
+    const ok = it.t === "mc" ? this.sel !== null : ($("#tin") && $("#tin").value.trim().length > 0);
+    $("#tnext").disabled = !ok;
+  },
+  grab(){
+    const it = this.items[this.i];
+    this.answers[this.i] = it.t === "mc" ? this.sel : ($("#tin") ? $("#tin").value.trim() : "");
+  },
+  next(){
+    this.grab();
+    if(this.i < this.items.length - 1){ this.i++; this.ask(); }
+    else this.finish();
+  },
+  prev(){
+    this.grab();
+    if(this.i > 0){ this.i--; this.ask(); }
+  },
+  finish(){
+    const n = this.items.length;
+    const norm = s => String(s).toLowerCase().trim().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[¿?¡!.,]/g, "");
+    let score = 0, accentMiss = 0;
+    const per = this.secs.map(() => ({ t: 0, n: 0 }));
+    const rows = [];
+    this.items.forEach((it, k) => {
+      const ans = this.answers[k];
+      let ok = false;
+      if(it.t === "mc") ok = ans === it.a;
+      else {
+        ok = norm(ans || "") === norm(it.a) && String(ans || "").length > 0;
+        if(ok && String(ans).trim().toLowerCase() !== it.a.toLowerCase()) accentMiss++;
+      }
+      per[it.sec].n++;
+      if(ok){ per[it.sec].t++; score++; } else rows.push({ it: it, ans: ans });
+    });
+    recordBest("test", score, n);
+    this.last = { score: score, n: n, per: per, rows: rows, accentMiss: accentMiss };
+    this.results();
+    $("#testcard").scrollIntoView({ behavior: "smooth", block: "start" });
+  },
+  results(){
+    const r = this.last, n = r.n, pct = Math.round(r.score / n * 100);
+    let weak = -1, wr = 2;
+    r.per.forEach((p, si) => { const q = p.n ? p.t / p.n : 1; if(q < wr){ wr = q; weak = si; } });
+
+    let title, advice;
+    if(pct >= 90){ title = "Eso ya es nivel de conversación."; advice = "No repitas el temario: pasa al capítulo 5 y ponlo a prueba hablando."; }
+    else if(pct >= 70){ title = "Aprobado."; advice = "Buen control. Repasa solo lo que has fallado y vuelve pasados dos días."; }
+    else if(pct >= 50){ title = "A medio camino."; advice = "La estructura está, pero bailan los detalles. Relee el capítulo flojo antes de repetir."; }
+    else { title = "Todavía no."; advice = "No es memoria, es familiaridad. Vuelve a los capítulos 1–3, en voz alta, y repite mañana."; }
+
+    const secRows = r.per.map((p, si) => {
+      const q = p.n ? p.t / p.n : 0;
+      return '<div class="srow"><span>' + esc(this.secs[si].name) + '</span><span class="tr"><i style="width:' +
+        (q * 100) + '%"></i></span><span class="n">' + p.t + "/" + p.n + "</span></div>";
+    }).join("");
+
+    const fixed = r.rows.map(function(row){
+      const it = row.it;
+      let mine, right;
+      if(it.t === "mc"){
+        right = it.o[it.a];
+        mine = (typeof row.ans === "number" && it.o[row.ans]) ? it.o[row.ans] : "sin responder";
+      } else {
+        right = it.a;
+        mine = row.ans || "sin responder";
+      }
+      return '<div class="rev"><div class="q">' + (it.t === "mc" ? it.q : esc(it.q).replace("___", "______")) + "</div>" +
+        '<div><span class="bad">✗ ' + esc(mine) + "</span> &nbsp;·&nbsp; <span class=\"good\">✓ " + esc(right) + "</span></div>" +
+        '<div class="why">' + it.why + "</div></div>";
+    }).join("");
+
+    const review = r.rows.length
+      ? '<h4 class="s" style="margin-top:30px">Lo que ha fallado</h4>' + fixed
+      : '<p class="small" style="margin-top:24px">Nada que corregir. Ninguna respuesta mal.</p>';
+
+    $("#testcard").innerHTML =
+      '<div class="gtop"><span>Resultado</span><span class="bar"><i style="width:' + pct + '%"></i></span><span>' + pct + "%</span></div>" +
+      '<div class="big">' + r.score + " / " + n + "</div>" +
+      '<p class="small" style="margin-top:6px"><b>' + title + "</b> " + advice + "</p>" +
+      (r.accentMiss ? '<p class="small">Acentos: te han faltado en ' + r.accentMiss + ". Aquí cuentan como bien, pero escríbelos — <em>esta</em> y <em>está</em> son palabras distintas.</p>" : "") +
+      '<h4 class="s" style="margin-top:26px">Por capítulo</h4>' + secRows +
+      (weak > -1 && wr < 1 ? '<div class="btnrow" style="margin-top:14px"><button class="btn ghost" data-go="' +
+        this.secs[weak].ch + '">Releer ' + esc(this.secs[weak].name) + " →</button></div>" : "") +
+      '<div class="btnrow" style="margin-top:22px">' +
+        '<button class="btn" id="tagain">Repetir todo</button>' +
+        (r.rows.length ? '<button class="btn ghost" id="tmiss">Repetir los fallos (' + r.rows.length + ")</button>" : "") +
+        '<button class="btn ghost" data-go="home">Volver al inicio</button>' +
+      "</div>" + review;
+
+    $("#tagain").onclick = () => this.mount();
+    if($("#tmiss")){
+      const again = r.rows.map(x => x.it);
+      $("#tmiss").onclick = () => this.mount(again);
+    }
+  }
+};
+
+/* ---------------- mounts ---------------- */
+const MOUNTERS = {
+  g1: () => G1.mount(),
+  g2: () => G2.mount(),
+  g3: () => G3.mount(),
+  g4: () => G4.mount(),
+  g5: () => G5.mount(),
+  test: () => T.mount()
+};
+
+/* ---------------- boot ---------------- */
+window.__ES = { G1: G1, G2: G2, G3: G3, G4: G4, G5: G5, T: T, go: go, S: S };
+paint();
+go((location.hash || "").replace("#", "") || "home");
+})();
+</script>
+</body>
+</html>
