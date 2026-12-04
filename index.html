@@ -254,6 +254,18 @@ caption{caption-side:bottom; text-align:left; font-size:13px; color:var(--muted)
 .rev .why{color:var(--muted); font-size:13.5px; margin-top:5px}
 @media (max-width:520px){ .srow{grid-template-columns:100px 1fr 38px; font-size:12.5px} }
 
+/* repaso · mazo */
+.pills{display:flex; flex-wrap:wrap; gap:7px; margin:16px 0 0}
+.pill{font-family:var(--sans); font-size:13px; padding:7px 12px; border-radius:99px; border:1px solid var(--line2);
+      background:var(--paper); color:var(--ink); cursor:pointer; min-height:36px}
+.pill span{font-family:var(--mono); font-size:11px; color:var(--muted); margin-left:5px}
+.pill:hover{border-color:var(--acc); color:var(--acc-ink)}
+.pill.on{background:var(--acc); border-color:var(--acc); color:var(--acc-fg)}
+.pill.on span{color:var(--acc-fg); opacity:.75}
+#flashcard{scroll-margin-top:16px}
+#flashcard .opts .opt{font-size:15.5px}
+@media (max-width:520px){ #flashcard .prompt{font-size:17px} }
+
 /* sentence builder */
 .slots{
   display:flex; flex-wrap:wrap; gap:7px; min-height:58px; align-content:flex-start;
@@ -348,7 +360,7 @@ input[type=text]:focus{outline:none; border-color:var(--acc); background:var(--c
   <div class="brand"><b>Español para hablar</b><span id="crumb">Empieza aquí</span></div>
   <div class="grow"></div>
   <div class="meter" title="Chapters finished and drills passed">
-    <span id="xplabel">0 / 12</span>
+    <span id="xplabel">0 / 14</span>
     <span class="bar"><i id="xpbar"></i></span>
   </div>
   <button class="iconbtn" id="themeBtn" title="Light / dark">◐</button>
@@ -373,6 +385,7 @@ input[type=text]:focus{outline:none; border-color:var(--acc); background:var(--c
     <a href="#g5" data-go="g5"><i>◦</i>El desconocido</a>
     <h4>Evaluar</h4>
     <a href="#test" data-go="test"><i>✦</i>Examen 1–4</a>
+    <a href="#flash" data-go="flash"><i>✦</i>Repaso · tarjetas</a>
   </nav>
 
   <main>
@@ -400,6 +413,7 @@ input[type=text]:focus{outline:none; border-color:var(--acc); background:var(--c
 
     <div class="btnrow" style="margin-top:18px">
       <button class="btn" data-go="test">Hacer el examen de los capítulos 1–4 →</button>
+      <button class="btn ghost" data-go="flash">Repaso · 82 tarjetas</button>
       <button class="btn ghost" data-go="ch1">Empezar por el principio</button>
     </div>
 
@@ -1224,6 +1238,14 @@ input[type=text]:focus{outline:none; border-color:var(--acc); background:var(--c
 
 
 
+  <!-- ============ REPASO ============ -->
+  <section class="chapter" id="flash">
+    <div class="eyebrow">Repaso · 82 tarjetas</div>
+    <h2>Lo que sabes, puesto a prueba</h2>
+    <p class="lede">The words you have met, the phrases you have built, and the rules behind them — shuffled together. What you miss comes back a few cards later, so you leave having actually learned it.</p>
+    <div class="gcard" id="flashcard"></div>
+  </section>
+
   </main>
 </div>
 <script>
@@ -1270,7 +1292,7 @@ if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = pickVoice;
 
 /* ---------------- progress ---------------- */
 const CHAPTERS = ["ch1","ch2","ch3","ch4","ch5","ch6","ch7"];
-const GAMES = ["g1","g2","g3","g4","g5","test"];
+const GAMES = ["g1","g2","g3","g4","g5","test","flash"];
 const S = { ch:{}, best:{} };
 try{
   const raw = JSON.parse(localStorage.getItem("esProg1") || "null");
@@ -1283,7 +1305,7 @@ function gamePassed(id){
 }
 function paint(){
   const done = CHAPTERS.filter(id => S.ch[id]).length + GAMES.filter(gamePassed).length;
-  const total = 13;
+  const total = 14;
   $("#xplabel").textContent = done + " / " + total;
   $("#xpbar").style.width = (done / total * 100) + "%";
   $$(".rail a").forEach(a => {
@@ -1302,7 +1324,7 @@ function recordBest(id, t, n){
 const LABELS = {
   home:"Empieza aquí", ch1:"Cómo funciona", ch2:"Pronombres", ch3:"Los 8 verbos",
   ch4:"Conectores", ch5:"Palabras clave", ch6:"Hablar con un desconocido", ch7:"La chuleta",
-  g1:"Construye la frase", g2:"Conectores", g3:"Verbos", g4:"Tarjetas", g5:"El desconocido", test:"Examen 1–4"
+  g1:"Construye la frase", g2:"Conectores", g3:"Verbos", g4:"Tarjetas", g5:"El desconocido", test:"Examen 1–4", flash:"Repaso · tarjetas"
 };
 const started = {};
 function go(id){
@@ -2063,6 +2085,215 @@ const T = {
   }
 };
 
+const DECK = [{"t": "flip","tag": "vocab","q": "buenos días","a": "good morning","say": "buenos días","note": "Saludos y cortesía","k": "vo000"},{"t": "flip","tag": "vocab","q": "hasta luego","a": "see you later","say": "hasta luego","note": "Saludos y cortesía","k": "vo001"},{"t": "flip","tag": "vocab","q": "vale","a": "okay","say": "vale","note": "Saludos y cortesía","k": "vo002"},{"t": "flip","tag": "vocab","q": "con permiso","a": "excuse me (passing by)","say": "con permiso","note": "Saludos y cortesía","k": "vo003"},{"t": "flip","tag": "vocab","q": "¿qué tal?","a": "how's it going?","say": "¿qué tal?","note": "Saludos y cortesía","k": "vo004"},{"t": "flip","tag": "vocab","q": "ahora","a": "now","say": "ahora","note": "El tiempo","k": "vo005"},{"t": "flip","tag": "vocab","q": "todavía no","a": "not yet","say": "todavía no","note": "El tiempo","k": "vo006"},{"t": "flip","tag": "vocab","q": "a veces","a": "sometimes","say": "a veces","note": "El tiempo","k": "vo007"},{"t": "flip","tag": "vocab","q": "el fin de semana","a": "weekend","say": "el fin de semana","note": "El tiempo","k": "vo008"},{"t": "flip","tag": "vocab","q": "la esquina","a": "corner","say": "la esquina","note": "En la calle","k": "vo009"},{"t": "flip","tag": "vocab","q": "todo recto","a": "straight ahead","say": "todo recto","note": "En la calle","k": "vo010"},{"t": "flip","tag": "vocab","q": "la parada","a": "stop","say": "la parada","note": "En la calle","k": "vo011"},{"t": "flip","tag": "vocab","q": "el billete","a": "ticket","say": "el billete","note": "En la calle","k": "vo012"},{"t": "flip","tag": "vocab","q": "la cuenta","a": "the bill","say": "la cuenta","note": "Bar y comida","k": "vo013"},{"t": "flip","tag": "vocab","q": "sin hielo","a": "no ice","say": "sin hielo","note": "Bar y comida","k": "vo014"},{"t": "flip","tag": "vocab","q": "la ración","a": "full plate to share","say": "la ración","note": "Bar y comida","k": "vo015"},{"t": "flip","tag": "vocab","q": "el desayuno","a": "breakfast","say": "el desayuno","note": "Bar y comida","k": "vo016"},{"t": "flip","tag": "vocab","q": "el vino tinto","a": "red wine","say": "el vino tinto","note": "Bar y comida","k": "vo017"},{"t": "flip","tag": "vocab","q": "el efectivo","a": "cash","say": "el efectivo","note": "Dinero y tiendas","k": "vo018"},{"t": "flip","tag": "vocab","q": "abierto / cerrado","a": "open / closed","say": "abierto / cerrado","note": "Dinero y tiendas","k": "vo019"},{"t": "flip","tag": "vocab","q": "la bolsa","a": "bag","say": "la bolsa","note": "Dinero y tiendas","k": "vo020"},{"t": "flip","tag": "vocab","q": "me he perdido","a": "I'm lost","say": "me he perdido","note": "Ayuda y problemas","k": "vo021"},{"t": "flip","tag": "vocab","q": "no me encuentro bien","a": "I don't feel well","say": "no me encuentro bien","note": "Ayuda y problemas","k": "vo022"},{"t": "flip","tag": "vocab","q": "el baño / el aseo","a": "toilet","say": "el baño / el aseo","note": "Ayuda y problemas","k": "vo023"},{"t": "flip","tag": "vocab","q": "¿puede ayudarme?","a": "can you help me?","say": "¿puede ayudarme?","note": "Ayuda y problemas","k": "vo024"},{"t": "flip","tag": "vocab","q": "where?","a": "dónde","say": "dónde","note": "Preguntas — the seven words that unlock everything","k": "vo025"},{"t": "flip","tag": "vocab","q": "how much?","a": "cuánto / cuánta","say": "cuánto / cuánta","note": "Preguntas — the seven words that unlock everything","k": "vo026"},{"t": "flip","tag": "vocab","q": "how do you say…?","a": "cómo se dice…","say": "cómo se dice…","note": "Preguntas — the seven words that unlock everything","k": "vo027"},{"t": "flip","tag": "vocab","q": "later","a": "luego","say": "luego","note": "El tiempo","k": "vo028"},{"t": "flip","tag": "vocab","q": "near / far","a": "cerca / lejos","say": "cerca / lejos","note": "En la calle","k": "vo029"},{"t": "flip","tag": "vocab","q": "expensive / cheap","a": "caro / barato","say": "caro / barato","note": "Dinero y tiendas","k": "vo030"},{"t": "flip","tag": "vocab","q": "the pharmacy","a": "la farmacia","say": "la farmacia","note": "Dinero y tiendas","k": "vo031"},{"t": "flip","tag": "vocab","q": "I've lost my phone","a": "he perdido el móvil","say": "he perdido el móvil","note": "Ayuda y problemas","k": "vo032"},{"t": "flip","tag": "vocab","q": "it hurts here","a": "me duele aquí","say": "me duele aquí","note": "Ayuda y problemas","k": "vo033"},{"t": "flip","tag": "frase","q": "Sorry, can you help me?","a": "Perdona, ¿me puedes ayudar?","say": "Perdona, ¿me puedes ayudar?","note": "Frase completa","k": "fr034"},{"t": "flip","tag": "frase","q": "I didn't catch that.","a": "No he entendido.","say": "No he entendido.","note": "Frase completa","k": "fr035"},{"t": "flip","tag": "frase","q": "Slower, please.","a": "Más despacio, por favor.","say": "Más despacio, por favor.","note": "Frase completa","k": "fr036"},{"t": "flip","tag": "frase","q": "Could you repeat that, please?","a": "¿Puedes repetir, por favor?","say": "¿Puedes repetir, por favor?","note": "Frase completa","k": "fr037"},{"t": "flip","tag": "frase","q": "The bill, when you can.","a": "La cuenta, cuando puedas.","say": "La cuenta, cuando puedas.","note": "Frase completa","k": "fr038"},{"t": "flip","tag": "frase","q": "Can I pay by card?","a": "¿Puedo pagar con tarjeta?","say": "¿Puedo pagar con tarjeta?","note": "Frase completa","k": "fr039"},{"t": "flip","tag": "frase","q": "Where's the nearest pharmacy?","a": "¿Dónde está la farmacia más cercana?","say": "¿Dónde está la farmacia más cercana?","note": "Frase completa","k": "fr040"},{"t": "flip","tag": "frase","q": "I think I'm lost.","a": "Creo que me he perdido.","say": "Creo que me he perdido.","note": "Frase completa","k": "fr041"},{"t": "flip","tag": "frase","q": "What do you do?","a": "¿A qué te dedicas?","say": "¿A qué te dedicas?","note": "Frase completa","k": "fr042"},{"t": "flip","tag": "frase","q": "Have a good day.","a": "Que tengas un buen día.","say": "Que tengas un buen día.","note": "Frase completa","k": "fr043"},{"t": "flip","tag": "conector","q": "o sea","a": "I mean / that is — reformulating something you just said","say": "o sea","note": "Conector","k": "co044"},{"t": "flip","tag": "conector","q": "la verdad es que…","a": "to be honest… — adds sincerity before an opinion","say": "la verdad es que","note": "Conector","k": "co045"},{"t": "flip","tag": "conector","q": "además","a": "moreover / plus — adds a second reason","say": "además","note": "Conector","k": "co046"},{"t": "mcq","tag": "conector","q": "No voy al bar ___ tengo que trabajar mañana.","o": ["porque","pero","aunque"],"a": 0,"why": "<b>porque</b> gives the reason. <em>pero</em> would contradict, <em>aunque</em> concedes.","k": "co047"},{"t": "mcq","tag": "conector","q": "Me gusta el piso, ___ es muy caro.","o": ["porque","pero","por eso"],"a": 1,"why": "<b>pero</b> = but. You like it, and yet it costs too much.","k": "co048"},{"t": "mcq","tag": "conector","q": "¿Quieres té ___ café?","o": ["y","o","que"],"a": 1,"why": "<b>o</b> = or. Choosing between two things.","k": "co049"},{"t": "mcq","tag": "conector","q": "___ quieres venir, avísame.","o": ["Si","Sí","Que"],"a": 0,"why": "<b>Si</b> without an accent = if. <em>Sí</em> with an accent = yes — a classic trap.","k": "co050"},{"t": "mcq","tag": "conector","q": "—No tengo tiempo. —Yo ___.","o": ["también","tampoco","aunque"],"a": 1,"why": "<b>tampoco</b> = neither do I. <em>también</em> would mean you <em>do</em> have time.","k": "co051"},{"t": "mcq","tag": "conector","q": "Creo ___ está cerrado.","o": ["que","si","pues"],"a": 0,"why": "<b>creo que</b> = I think that. The <em>that</em> is not optional in Spanish.","k": "co052"},{"t": "mcq","tag": "conector","q": "___ es caro, me gusta mucho.","o": ["Aunque","Por eso","Además"],"a": 0,"why": "<b>Aunque</b> = although. It concedes the objection before you give your opinion.","k": "co053"},{"t": "mcq","tag": "conector","q": "No estudié nada, ___ suspendí.","o": ["pero","por eso","o sea"],"a": 1,"why": "<b>por eso</b> = that's why. It closes the argument.","k": "co054"},{"t": "mcq","tag": "conector","q": "¿Cuál suaviza una negativa y explica por qué? — «___ no puedo, tengo trabajo»","o": ["Es que…","Además…","Sin embargo…"],"a": 0,"why": "<b>es que…</b> is the all-purpose excuse-opener. It is how Spanish avoids saying a flat no.","k": "co055"},{"t": "mcq","tag": "pronombre","q": "Hablas con un funcionario de unos 60 años. ¿Qué forma usas?","o": ["¿Hablas español?","¿Habla español?","¿Habláis español?"],"a": 1,"why": "<b>usted</b> takes the third-person form: <em>¿Habla español?</em> In Spain, <em>usted</em> is for strangers older than you, officials, your landlord.","k": "pr056"},{"t": "mcq","tag": "pronombre","q": "Vosotros ___ de Madrid.","o": ["sois","estáis","eres"],"a": 0,"why": "<em>sois</em> — from <b>ser</b>, because being from somewhere is identity, not a state. Note the missing accent: sois, not sóis.","k": "pr057"},{"t": "mcq","tag": "pronombre","q": "«Le doy el libro a Marta.» ¿Qué significa «le»?","o": ["to her","her (the book)","she"],"a": 0,"why": "<b>le</b> is indirect: the book goes <em>to her</em>. The book itself would be <em>lo</em>.","k": "pr058"},{"t": "mcq","tag": "pronombre","q": "¿___ puedes ayudar? (asking for the two of us)","o": ["Nos","Os","Les"],"a": 0,"why": "<b>nos</b> = us. <em>¿Nos puedes ayudar?</em>","k": "pr059"},{"t": "mcq","tag": "pronombre","q": "«Os espero abajo» — ¿a quién se lo dices?","o": ["a un grupo de amigos (España)","a una sola persona mayor","a un grupo formal"],"a": 0,"why": "<b>os</b> is the Spain-only plural for friends. Latin America would say <em>los espero</em>.","k": "pr060"},{"t": "mcq","tag": "pronombre","q": "___ casa es grande. (my house)","o": ["Mi","Mía","Mis"],"a": 0,"why": "<b>mi</b> before the noun; it only changes for plural (<em>mis casas</em>), never for gender.","k": "pr061"},{"t": "mcq","tag": "pronombre","q": "«Se lava las manos.» ¿Qué añade «se»?","o": ["que la acción vuelve a él mismo","que es pasiva","que es futuro"],"a": 0,"why": "Reflexive: he washes <em>his own</em> hands. Without <em>se</em> — <em>lava las manos</em> — sounds like he is washing someone else's.","k": "pr062"},{"t": "mcq","tag": "pronombre","q": "«Lo tengo.» ¿Qué es «lo»?","o": ["him / it (masculino)","her","them (fem.)"],"a": 0,"why": "Direct object masculine: <em>el libro → lo</em>. Feminine would be <em>la</em>.","k": "pr063"},{"t": "mcq","tag": "verbo","q": "Yo ___ español todos los días. (hablar)","o": ["hablo","hablas","habla"],"a": 0,"why": "yo → <b>-o</b>: hablo, como, vivo.","k": "ve064"},{"t": "mcq","tag": "verbo","q": "Vosotros ___ en Madrid. (vivir)","o": ["vivís","vives","vivimos"],"a": 0,"why": "vosotros → <b>-ís</b> for -ir verbs, and it carries a written accent.","k": "ve065"},{"t": "mcq","tag": "verbo","q": "Nosotros ___ pan en el mercado. (comer)","o": ["comemos","coméis","comen"],"a": 0,"why": "nosotros → <b>-emos</b> for -er verbs.","k": "ve066"},{"t": "mcq","tag": "verbo","q": "___ cansado hoy. (state)","o": ["Estoy","Soy","Tengo"],"a": 0,"why": "<b>estar</b> for states and places. <em>Soy cansado</em> would describe you as a permanently tiring person.","k": "ve067"},{"t": "mcq","tag": "verbo","q": "___ profesor de inglés. (identity)","o": ["Soy","Estoy","Hay"],"a": 0,"why": "<b>ser</b> for identity, profession, origin.","k": "ve068"},{"t": "mcq","tag": "verbo","q": "___ que trabajar mañana. (obligation)","o": ["Tengo","Tiene","Hay"],"a": 0,"why": "<b>tener que + infinitivo</b> = to have to. <em>Tengo que trabajar.</em>","k": "ve069"},{"t": "mcq","tag": "verbo","q": "___ a pedir la cuenta. (near future)","o": ["Voy","Vengo","Estoy"],"a": 0,"why": "<b>ir a + infinitivo</b> is the everyday future: <em>voy a pedir</em> = I'm going to ask.","k": "ve070"},{"t": "mcq","tag": "verbo","q": "¿Ya ___ comido? (have you eaten)","o": ["has","tienes","estás"],"a": 0,"why": "Present perfect: <b>haber</b> + participle. <em>¿Ya has comido?</em>","k": "ve071"},{"t": "mcq","tag": "verbo","q": "___ un bar en la esquina. (there is)","o": ["Hay","Es","Está"],"a": 0,"why": "<b>hay</b> = there is / there are — one form for singular and plural.","k": "ve072"},{"t": "mcq","tag": "verbo","q": "No ___ ir hoy. (I can't)","o": ["puedo","pongo","quiero"],"a": 0,"why": "<b>poder</b> → puedo (o→ue). <em>No puedo ir</em> = I can't go. <em>Quiero</em> would mean you don't want to — a different sentence.","k": "ve073"},{"t": "mcq","tag": "regla","q": "En España, la «z» de «gracias» suena como…","o": ["th de «think»","s","ts"],"a": 0,"why": "<b>z</b>, and <b>ce / ci</b>, are the English <em>th</em> of <em>think</em>: gra<em>th</em>ias, <em>th</em>erveza. In Latin America it's an <em>s</em>.","k": "re074"},{"t": "mcq","tag": "regla","q": "¿Dónde va el adjetivo? «a black coffee» =","o": ["un café solo","un solo café","las dos"],"a": 0,"why": "Adjectives go <b>after</b> the noun: <em>un café solo</em>, <em>una casa grande</em>. The English order is understood but sounds foreign.","k": "re075"},{"t": "mcq","tag": "regla","q": "¿Por qué «el agua» y no «la agua»?","o": ["es femenina, pero empieza por a- tónica","es masculina","es una excepción sin regla"],"a": 0,"why": "Feminine nouns starting with a stressed <em>a-</em> take <b>el</b> for sound, not gender: <em>el agua fría</em>.","k": "re076"},{"t": "mcq","tag": "regla","q": "En español, una pregunta escrita…","o": ["abre con ¿ y cierra con ?","solo cierra con ?","no lleva signos"],"a": 0,"why": "Spanish marks the opening too: <b>¿Dónde está…?</b> You can start reading it as a question.","k": "re077"},{"t": "mcq","tag": "regla","q": "«habláis» lleva tilde porque…","o": ["es aguda y termina en -s","todas las formas de vosotros la llevan","es una pregunta"],"a": 0,"why": "It's stressed on the last syllable and ends in <em>-s</em>, so it needs the accent. Exceptions exist: <em>sois</em>, <em>vais</em>.","k": "re078"},{"t": "mcq","tag": "regla","q": "«___ en Madrid» — lugar (location)","o": ["Estoy","Soy","Tengo"],"a": 0,"why": "Location is <b>estar</b>. <em>Estoy en Madrid.</em>","k": "re079"},{"t": "mcq","tag": "regla","q": "«No quiero nada.» ¿Es correcta?","o": ["Sí, la doble negación es normal","No, sobra «no»","No, sobra «nada»"],"a": 0,"why": "Spanish doubles the negative: <b>no… nada</b>, <b>no… nadie</b>, <b>no… nunca</b>. It is not a mistake.","k": "re080"},{"t": "mcq","tag": "regla","q": "Es ___ caro. (very expensive)","o": ["muy","mucho","más"],"a": 0,"why": "<b>muy</b> before adjectives: <em>muy caro</em>. <em>Mucho</em> goes with verbs: <em>trabajo mucho</em>.","k": "re081"}];
+
+/* ============================================================
+   REPASO — mazo de tarjetas y preguntas
+   ============================================================ */
+const D = {
+  queue: [], tag: "all", size: 0, res: {}, seen: {}, fresh: false,
+  flip: false, opted: null, store: { miss: {} }, stats: {},
+
+  load(){
+    let s = null;
+    try{ s = JSON.parse(localStorage.getItem("esDeck1") || "null"); }catch(e){}
+    this.store = (s && s.miss) ? s : { miss: {} };
+  },
+  persist(){
+    try{ localStorage.setItem("esDeck1", JSON.stringify(this.store)); }catch(e){}
+  },
+  pool(tag){ return DECK.map((c, i) => i).filter(i => tag === "all" || DECK[i].tag === tag); },
+  missing(){ return Object.keys(this.store.miss).filter(k => DECK.some(c => c.k === k)); },
+
+  mount(){ this.load(); this.setup(); },
+
+  counts(){
+    const c = { all: DECK.length };
+    DECK.forEach(x => { c[x.tag] = (c[x.tag] || 0) + 1; });
+    return c;
+  },
+
+  setup(){
+    const n = this.pool(this.tag).length;
+    const miss = this.missing().length;
+    const names = { all:"Todo", vocab:"Palabras", frase:"Frases", conector:"Conectores",
+                    pronombre:"Pronombres", verbo:"Verbos", regla:"Reglas" };
+    const cnt = this.counts();
+    const chips = Object.keys(names).map(t =>
+      '<button class="pill' + (this.tag === t ? " on" : "") + '" data-tag="' + t + '">' +
+      names[t] + ' <span>' + cnt[t] + '</span></button>').join("");
+    const sizes = [[15, "Ronda corta"], [30, "Ronda media"], [0, "Todas"]].map(([s, label]) =>
+      '<button class="btn' + (s === 0 ? " ghost" : "") + '" data-size="' + s + '">' +
+      label + (s ? " · " + Math.min(s, n) : " · " + n) + '</button>').join("");
+
+    $("#flashcard").innerHTML =
+      '<div class="eyebrow" style="margin-bottom:10px">Repaso · tarjetas y preguntas</div>' +
+      '<div class="prompt">¿Qué repasamos?<small>' + DECK.length +
+        ' tarjetas en total · ' + n + ' en esta selección</small></div>' +
+      '<div class="pills">' + chips + '</div>' +
+      '<div class="btnrow" style="margin-top:18px">' + sizes + '</div>' +
+      (miss ? '<div class="btnrow"><button class="btn ghost" id="d-miss">Repasar los fallos · ' + miss + '</button></div>' : "") +
+      '<p class="small" style="margin-top:18px">Palabras: mira el español y di qué significa. Frases: al revés — te doy el inglés y lo dices tú. ' +
+      'Reglas y verbos van con opciones, y cada respuesta lleva su explicación. Lo que fallas vuelve a salir.</p>';
+
+    $$("#flashcard [data-tag]").forEach(b => b.onclick = () => { this.tag = b.dataset.tag; this.setup(); });
+    $$("#flashcard [data-size]").forEach(b => b.onclick = () => this.begin(parseInt(b.dataset.size, 10)));
+    if($("#d-miss")) $("#d-miss").onclick = () => {
+      const ids = this.missing().map(k => DECK.findIndex(c => c.k === k)).filter(i => i >= 0);
+      this.queue = shuffle(ids);
+      this.startRun();
+    };
+  },
+
+  begin(size){
+    this.queue = shuffle(this.pool(this.tag));
+    if(size > 0) this.queue = this.queue.slice(0, size);
+    this.startRun();
+  },
+
+  startRun(){
+    this.res = {}; this.seen = {}; this.flip = false; this.opted = null;
+    this.total = this.queue.length;
+    this.render();
+    try{ $("#flashcard").scrollIntoView({ block: "start", behavior: "smooth" }); }catch(e){}
+  },
+
+  bar(){
+    const done = this.total - this.queue.length;
+    const right = Object.keys(this.res).filter(k => this.res[k]).length;
+    return '<div class="gtop"><span>' + (done) + " / " + this.total + '</span>' +
+      '<span class="bar"><i style="width:' + (done / this.total * 100) + '%"></i></span>' +
+      '<span>' + right + ' bien</span></div>';
+  },
+
+  render(){
+    const card = $("#flashcard");
+    if(!this.queue.length){ return this.finish(); }
+    const id = this.queue[0];
+    const c = DECK[id];
+    if(!this.seen[id]){ this.seen[id] = 1; this.fresh = true; } else { this.fresh = false; }
+    const tagName = {vocab:"Palabra", frase:"Frase", conector:"Conector",
+                     pronombre:"Pronombre", verbo:"Verbo", regla:"Regla"}[c.tag];
+
+    if(c.t === "flip"){
+      const front = c.tag === "frase" ? '<span class="hintline">english · toca para girar</span>' :
+                                       '<span class="hintline">' + tagName.toLowerCase() + ' · toca para girar</span>';
+      const back  = c.tag === "frase" ? '<span class="hintline">español</span>' :
+                                        '<span class="hintline">english</span>';
+      card.innerHTML = this.bar() +
+        '<div class="fc-stage"><div class="fc" id="dfc" tabindex="0" role="button" aria-label="Girar tarjeta">' +
+          '<div class="face front">' + front + '<span class="es">' + esc(c.q) + '</span></div>' +
+          '<div class="face back">' + back + '<span class="en">' + esc(c.a) + '</span>' +
+            (c.note && c.note !== "Frase completa" && c.note.toLowerCase() !== tagName.toLowerCase() ? '<span class="hintline">' + esc(c.note) + '</span>' : "") +
+          '</div>' +
+        '</div></div>' +
+        '<div class="btnrow" style="justify-content:center;margin:0 0 12px">' +
+          '<button class="btn ghost" id="dsay" style="padding:6px 14px;min-height:36px;font-size:13px">▶ Escuchar</button></div>' +
+        '<div class="fc-btns"><button class="btn ghost" id="dagain">Otra vez</button>' +
+        '<button class="btn" id="dok">Ya lo sé</button></div>';
+      const fc = $("#dfc");
+      const turn = () => { this.flip = !this.flip; fc.classList.toggle("flip", this.flip); };
+      fc.onclick = turn;
+      fc.onkeydown = e => { if(e.key === " " || e.key === "Enter"){ e.preventDefault(); turn(); } };
+      $("#dsay").onclick = e => { e.stopPropagation(); speak(c.say); };
+      $("#dagain").onclick = () => this.grade(false);
+      $("#dok").onclick = () => this.grade(true);
+    } else {
+      card.innerHTML = this.bar() +
+        '<div class="prompt" style="font-size:19px">' + c.q + '</div>' +
+        '<div class="opts">' + c.o.map((o, i) =>
+          '<button class="opt" data-o="' + i + '"><span class="k">' + (i + 1) + '</span>' + esc(o) + '</button>').join("") +
+        '</div>' +
+        '<div class="fb" id="dfb"></div>' +
+        '<div class="btnrow" id="dnextwrap" style="display:none"><button class="btn" id="dnext">Siguiente →</button></div>';
+      $$("#flashcard .opt").forEach(b => b.onclick = () => this.pick(parseInt(b.dataset.o, 10)));
+    }
+  },
+
+  pick(i){
+    if(this.opted !== null) return;
+    this.opted = i;
+    const id = this.queue[0], c = DECK[id];
+    const ok = i === c.a;
+    $$("#flashcard .opt").forEach(b => {
+      const k = parseInt(b.dataset.o, 10);
+      b.disabled = true;
+      if(k === c.a) b.classList.add("ok");
+      else if(k === i) b.classList.add("no");
+    });
+    const fb = $("#dfb");
+    fb.className = "fb show " + (ok ? "good" : "bad");
+    fb.innerHTML = (ok ? "<b>Correcto.</b> " : "<b>Casi.</b> La respuesta es <b>" + esc(c.o[c.a]) + "</b>. ") + c.why;
+    $("#dnextwrap").style.display = "flex";
+    $("#dnext").onclick = () => this.grade(ok);
+    speak(c.o[c.a]);
+  },
+
+  grade(ok){
+    const id = this.queue[0];
+    if(this.fresh) this.res[id] = ok;
+    if(ok){
+      this.store.miss[DECK[id].k] = 0;
+      delete this.store.miss[DECK[id].k];
+      this.queue.shift();
+    } else {
+      this.store.miss[DECK[id].k] = (this.store.miss[DECK[id].k] || 0) + 1;
+      this.queue.shift();
+      this.queue.splice(Math.min(3, this.queue.length), 0, id);
+    }
+    this.persist();
+    this.flip = false; this.opted = null;
+    this.render();
+  },
+
+  finish(){
+    const right = Object.keys(this.res).filter(k => this.res[k]).length;
+    const n = this.total;
+    recordBest("flash", right, n);
+    const byTag = {};
+    Object.keys(this.res).forEach(k => {
+      const t = DECK[k].tag;
+      byTag[t] = byTag[t] || { r: 0, n: 0 };
+      byTag[t].n++; if(this.res[k]) byTag[t].r++;
+    });
+    const names = {vocab:"Palabras", frase:"Frases", conector:"Conectores",
+                   pronombre:"Pronombres", verbo:"Verbos", regla:"Reglas"};
+    const rows = Object.keys(byTag).filter(t => byTag[t].n).map(t =>
+      '<div class="srow"><span>' + names[t] + '</span>' +
+      '<span class="tr"><i style="width:' + (byTag[t].r / byTag[t].n * 100) + '%"></i></span>' +
+      '<span class="n">' + byTag[t].r + "/" + byTag[t].n + '</span></div>').join("");
+    const weak = Object.keys(byTag).filter(t => byTag[t].r / byTag[t].n < 0.7)
+      .sort((a, b) => byTag[a].r / byTag[a].n - byTag[b].r / byTag[b].n)[0];
+    const pct = Math.round(right / n * 100);
+    const missed = Object.keys(this.res).filter(k => !this.res[k]);
+
+    $("#flashcard").innerHTML =
+      '<div class="gtop"><span>Ronda terminada</span><span class="bar"><i style="width:' + pct + '%"></i></span><span>' + pct + '%</span></div>' +
+      '<div class="big">' + right + " / " + n + '</div>' +
+      '<p class="small" style="margin-top:6px">' +
+        (pct === 100 ? "Todas a la primera. Sube el listón: haz la ronda completa." :
+         pct >= 70 ? "Sólido. Lo que ha fallado ya está guardado para la próxima." :
+         "Todavía no. Vuelve al capítulo que toca y repite la ronda — es normal la primera vez.") + '</p>' +
+      '<h4 class="s" style="margin-top:24px">Por tipo</h4>' + rows +
+      (weak ? '<div class="btnrow" style="margin-top:10px"><button class="btn ghost" data-go="' +
+        ({vocab:"ch5", frase:"ch5", conector:"ch4", pronombre:"ch2", verbo:"ch3", regla:"ch1"})[weak] +
+        '">Releer lo que flojea →</button></div>' : "") +
+      '<div class="btnrow" style="margin-top:18px">' +
+        (missed.length ? '<button class="btn" id="dfail">Repetir los fallos (' + missed.length + ')</button>' : "") +
+        '<button class="btn ghost" id="dnew">Otra ronda</button>' +
+        '<button class="btn ghost" id="dsetup">Cambiar de mazo</button>' +
+      '</div>' +
+      (missed.length ? '<h4 class="s" style="margin-top:26px">Lo que ha fallado</h4>' +
+        missed.map(k => { const c = DECK[k];
+          return '<div class="rev"><div class="q">' + esc(c.t === "mcq" ? c.o[c.a] : c.q) + '</div>' +
+            '<div class="why">' + esc(c.t === "mcq" ? c.why.replace(/<[^>]+>/g, "") : c.a) + '</div></div>';
+        }).join("") : "");
+
+    if($("#dfail")) $("#dfail").onclick = () => { this.queue = shuffle(missed.slice()); this.startRun(); };
+    $("#dnew").onclick = () => this.begin(this.size || 15);
+    $("#dsetup").onclick = () => this.setup();
+  }
+};
 /* ---------------- mounts ---------------- */
 const MOUNTERS = {
   g1: () => G1.mount(),
@@ -2070,11 +2301,12 @@ const MOUNTERS = {
   g3: () => G3.mount(),
   g4: () => G4.mount(),
   g5: () => G5.mount(),
-  test: () => T.mount()
+  test: () => T.mount(),
+  flash: () => D.mount()
 };
 
 /* ---------------- boot ---------------- */
-window.__ES = { G1: G1, G2: G2, G3: G3, G4: G4, G5: G5, T: T, go: go, S: S };
+window.__ES = { G1: G1, G2: G2, G3: G3, G4: G4, G5: G5, T: T, D: D, DECK: DECK, go: go, S: S };
 paint();
 go((location.hash || "").replace("#", "") || "home");
 })();
